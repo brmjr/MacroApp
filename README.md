@@ -20,6 +20,7 @@ Interaktívna vzdelávacia webová aplikácia na pochopenie a precvičovanie pre
 | **Zapožičateľné fondy & PPP** | Makro 2 · Prednáška 1 & 2 | Trh zapožičateľných fondov (uzavretá/otvorená ek.), deficit rozpočtu, svetová sadzba $r_W + \psi$, prepojenie na $NX(ER)$, reálny kurz $ER = E \cdot P_f/P_d$, PPP a **Marshall-Lernerova podmienka**. |
 | **Platební bilance** | Makro 2 · Prednáška 2 | Simulátor účtov PB (BU, KU, FU, Čisté chyby a opomenutí) s dátami ČR 2024, interaktívne cvičenie 2.10 (6 prípadov sald a kurzu) a triedička transakcií. |
 | **Peniaze & Transmisia** | Makro 2 · Prednáška 3 | Krokovateľné **4 fázy transmisného mechanizmu** (3 prepojené SVG grafy: Trh peňazí, Dlhopisy, AS–AD + neutralita peňazí), peňažný multiplikátor $mm = \frac{cr+1}{cr+rr}$, fiškálne multiplikátory a algebraický konštruktor IS–LM. |
+| **Keynesiánsky kríž** | Makro 2 · Prednáška 3 & 4 | Interaktívny Keynesiánsky kríž ($Y = AD$) s prepínačom pre **2-, 3- a 4-sektorovú ekonomiku**, porovnanie sklonov a multiplikátorov ($\alpha_2 > \alpha_3 > \alpha_4$), neplánované zásoby a scenár Cvičenie 4.1. |
 | **Modely rastu (Solow)** | Makro 2 · Prednáška 5 | Neoklasický **Solowov model** (stály stav $(d+n+g)\cdot k^* = s \cdot y^*$) vs. **Model endogénneho rastu** ($Y = a \cdot K$, bez stáleho stavu). |
 
 ---

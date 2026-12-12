@@ -10,6 +10,7 @@ import { ExchangeRateModule } from './modules/ExchangeRateModule/ExchangeRateMod
 import { LoanableFundsModule } from './modules/LoanableFundsModule/LoanableFundsModule'
 import { BalanceOfPaymentsModule } from './modules/BalanceOfPaymentsModule/BalanceOfPaymentsModule'
 import { MoneyTransmissionModule } from './modules/MoneyTransmissionModule/MoneyTransmissionModule'
+import { KeynesianCrossModule } from './modules/KeynesianCrossModule/KeynesianCrossModule'
 import { GrowthModelsModule } from './modules/GrowthModelsModule/GrowthModelsModule'
 import { ExamTrainerModule } from './modules/ExamTrainerModule/ExamTrainerModule'
 import { useLocalStorage } from './hooks/useLocalStorage'
@@ -107,6 +108,7 @@ export const App: React.FC = () => {
           {activeModule === 'loanable-funds' && <LoanableFundsModule />}
           {activeModule === 'balance-of-payments' && <BalanceOfPaymentsModule />}
           {activeModule === 'money-transmission' && <MoneyTransmissionModule />}
+          {activeModule === 'keynesian-cross' && <KeynesianCrossModule />}
           {activeModule === 'growth-models' && <GrowthModelsModule />}
           {activeModule === 'exam-trainer' && (
             <ExamTrainerModule

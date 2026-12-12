@@ -8,6 +8,7 @@ export type ModuleId =
   | 'loanable-funds'
   | 'balance-of-payments'
   | 'money-transmission'
+  | 'keynesian-cross'
   | 'growth-models'
   | 'exam-trainer'
 

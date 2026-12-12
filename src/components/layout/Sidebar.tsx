@@ -14,6 +14,7 @@ import {
   FileSpreadsheet,
   Coins,
   LineChart,
+  Crosshair,
 } from 'lucide-react'
 import { ModuleId, TrainerProgress } from '../../types'
 
@@ -103,6 +104,15 @@ export const NAV_ITEMS: NavItem[] = [
     examTopics: 'Makro 2 · Predn. 3',
     section: 'makro2',
     icon: <Coins className="w-4 h-4" />,
+    badge: 'M2',
+  },
+  {
+    id: 'keynesian-cross',
+    label: 'Keynesiánsky kríž',
+    subtitle: '2-, 3- a 4-sektorová ekonomika',
+    examTopics: 'Makro 2 · Predn. 3 & 4',
+    section: 'makro2',
+    icon: <Crosshair className="w-4 h-4" />,
     badge: 'M2',
   },
   {
