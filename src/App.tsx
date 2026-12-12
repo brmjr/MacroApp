@@ -76,6 +76,16 @@ export const App: React.FC = () => {
     }))
   }
 
+  const handleSaveVutVariantScore = (variantId: 'A' | 'B' | 'D' | 'F' | 'G', score: number) => {
+    setProgress((prev) => ({
+      ...prev,
+      vutVariantBestScores: {
+        ...(prev.vutVariantBestScores ?? {}),
+        [variantId]: Math.max(prev.vutVariantBestScores?.[variantId] ?? 0, score),
+      },
+    }))
+  }
+
   return (
     <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900">
       <Navbar
@@ -117,11 +127,13 @@ export const App: React.FC = () => {
               bestMakro1Score={progress.bestMakro1TestScore ?? 0}
               bestMakro2Score={progress.bestMakro2ExamScore ?? 0}
               solvedCalcCount={progress.solvedCalcCount ?? 0}
+              vutVariantBestScores={progress.vutVariantBestScores ?? {}}
               onCompleteChallenge={handleCompleteChallenge}
               onSaveQuizScore={handleSaveQuizScore}
               onSaveMakro1Score={handleSaveMakro1Score}
               onSaveMakro2Score={handleSaveMakro2Score}
               onSolvedCalc={handleSolvedCalc}
+              onSaveVutVariantScore={handleSaveVutVariantScore}
             />
           )}
         </main>

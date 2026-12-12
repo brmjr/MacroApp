@@ -473,5 +473,130 @@ export const EXAM_QUESTIONS: ExamQuestion[] = [
     explanation:
       'Vyššie rr zväčšuje menovateľ zlomku (cr + 1)/(cr + rr) → multiplikátor mm klesá (reštriktívny monetárny nástroj).',
   },
+  // --- Ostré chytáky z FP VUT Variant A, B, D, F, G ---
+  {
+    id: 'q33',
+    topic: 'Nezamestnanosť',
+    question:
+      'Prispievajú tzv. efektívnostné mzdy (efficiency wages) k pružnosti miezd a zníženiu ich strnulosti? (Varianta F)',
+    options: [
+      'ÁNO — firmy pri recesii mzdy okamžite znižujú.',
+      'NIE — efektívnostné mzdy (dobrovoľne nad rovnováhou) naopak zvyšujú strnulosť miezd smerom nadol a vytvárajú štrukturálnu nezamestnanosť.',
+      'ÁNO — platia len v uzavretej ekonomike.',
+      'Nemajú na trh práce žiadny vplyv.',
+    ],
+    correctIndex: 1,
+    explanation:
+      'Chyták z Varianty F! Firmy držia mzdy nad rovnováhou, aby udržali produktivitu a nižšiu fluktuáciu pracovníkov — tým bránia poklesu miezd (zvyšujú strnulosť!).',
+    isTrap: true,
+  },
+  {
+    id: 'q34',
+    topic: 'Trh peňazí & Transmisia',
+    question: 'Čo vyjadruje Fisherova rovnica / Fisherov efekt v modeli trhu peňazí? (Varianta F)',
+    options: [
+      'Reálna úroková miera = nominálna úroková miera − miera inflácie (r = i − π).',
+      'Nominálna úroková miera = reálna úroková miera − miera inflácie.',
+      'Reálna miera inflácie = nominálna inflácia − r.',
+      'Žiadna z odpovedí nie je správna.',
+    ],
+    correctIndex: 0,
+    explanation:
+      'Fisherova rovnica znie i = r + π, teda reálna úroková miera r = i − π. Rast očakávanej inflácie o 1 p.b. zvyšuje v dlhom období nominálnu úrokovú mieru o 1 p.b.',
+    isTrap: true,
+  },
+  {
+    id: 'q35',
+    topic: 'Modely rastu',
+    question:
+      'Čo sa stane v Solowovom modeli s úrovňou y* a s DLHODOBÝM tempom rastu y* v novom stálom stave po ZVÝŠENÍ miery úspor s? (Varianta A)',
+    options: [
+      'Úroveň y* aj dlhodobé tempo rastu v novom stálom stave trvalo vzrastú.',
+      'Úroveň y* trvalo vzrastie, tempo rastu vzrastie len DOČASNE počas prechodu, ale v novom stálom stave sa dlhodobé tempo rastu vráti na pôvodnú úroveň (0 bez tech. pokroku).',
+      'Úroveň y* klesne a miera opotrebovania d vzrastie.',
+      'Nič sa nezmení.',
+    ],
+    correctIndex: 1,
+    explanation:
+      'Kľúčový záver Solowovho modelu: vyššie úspory s zvyšujú ÚROVEŇ bohatstva (k*, y*), ale trvalé TEMPO rastu produktu na obyvateľa určuje iba technologický pokrok g!',
+    isTrap: true,
+  },
+  {
+    id: 'q36',
+    topic: 'Zapožičateľné fondy',
+    question:
+      'Ako ovplyvní fiškálna expanzia vo VEĽKEJ ZAHRANIČNEJ ekonomike (napr. eurozóna) malú otvorenú domácu ekonomiku v dlhom období? (Varianta B & F)',
+    options: [
+      'Svetová úroková miera r* klesne, domáce investície vzrastú a čistý export klesne.',
+      'Svetová aj domáca úroková miera r* vzrastie → domáce investície klesnú → rastie čistý odliv kapitálu (S − I) → mena depreciuje a čistý export NX RASTIE.',
+      'Domáca úroková miera sa nezmení.',
+      'Čistý export NX zostane nulový.',
+    ],
+    correctIndex: 1,
+    explanation:
+      'Veľká zahraničná ekonomika svojím deficitom znižuje svetové úspory a dvíha svetovú r*. V malej ekonomike rastie r = r*, klesajú investície I, rastie (S − I) a rastie čistý export NX.',
+  },
+  {
+    id: 'q37',
+    topic: 'IS–LM (otvorená)',
+    question:
+      'Aký je dopad protekcionistickej obchodnej politiky (zavedenie ciel alebo kvót) v Mundell–Flemingovom modeli v režime FIXNÝCH kurzov? (Varianta G)',
+    options: [
+      'Je neúčinná — apreciácia úplne vynuluje rast NX.',
+      'Je ÚČINNÁ — IS* sa posunie doprava, CB musí nakupovať devízy (+M → LM* doprava), takže rastie čistý export NX aj rovnovážny produkt Y pri nemennom kurze!',
+      'Klesá produkt Y aj čistý export NX.',
+      'Kurz musí devalvovať.',
+    ],
+    correctIndex: 1,
+    explanation:
+      'Pozor na rozdiel režimov! V plávajúcom kurze protekcionizmus len vyvolá apreciáciu a Y sa nezmení; vo FIXNOM kurze ale centrálna banka rozšíri M (LM* doprava), takže NX aj Y rastú!',
+    isTrap: true,
+  },
+  {
+    id: 'q38',
+    topic: 'IS–LM (otvorená)',
+    question:
+      'Ktorá politika je v Mundell–Flemingovom modeli (malá otvorená ek., dokonalá mobilita kapitálu) ÚČINNÁ pri FIXNÝCH kurzoch a ktorá pri FLEXIBILNÝCH kurzoch? (Varianty A, B, D, F)',
+    options: [
+      'Pri fixných: monetárna; pri flexibilných: fiškálna.',
+      'Pri fixných: FIŠKÁLNA (a obchodná); pri flexibilných: MONETÁRNA.',
+      'V oboch režimoch sú účinné obe politiky.',
+      'V oboch režimoch nie je účinná žiadna politika.',
+    ],
+    correctIndex: 1,
+    explanation:
+      'Zlaté pravidlo Mundell–Fleminga: Fixný kurz → fiškálna a protekcionistická politika sú účinné, monetárna je NEÚČINNÁ. Flexibilný kurz → monetárna je vysoko účinná, fiškálna je neúčinná!',
+  },
+  {
+    id: 'q39',
+    topic: 'Keynesiánsky kríž',
+    question:
+      'Čo platí pre hypotézu životného cyklu (Franco Modigliani)? (Varianta D)',
+    options: [
+      'Spotrebiteľ sa snaží vyhladzovať svoju spotrebu počas celého života na základe celoživotného dôchodku a bohatstva.',
+      'Jedinec zvyšuje spotrebu s každým rastom úrokovej sadzby.',
+      'Spotreba závisí výhradne od včerajšej mzdy.',
+      'Jedinec nikdy nesporí na dôchodok.',
+    ],
+    correctIndex: 0,
+    explanation:
+      'Modiglianiho hypotéza životního cyklu vysvetľuje, že domácnosti v produktívnom veku sporia a v starobe čerpajú bohatstvo, aby udržali stabilnú úroveň spotreby po celý život.',
+  },
+  {
+    id: 'q40',
+    topic: 'AS–AD',
+    question:
+      'Ktorý z nasledujúcich javov sa stane v uzavretej ekonomike pri exogénnom ZVÝŠENÍ súkromných investícií (+I) v krátkom období? (Varianta F #7)',
+    options: [
+      'Krivka SRAS sa posunie doprava → ceny P klesnú a Y vzrastie.',
+      'V Keynesiánskom kříži AD nahor, v IS–LM posun IS doprava (Y↑, r↑), na trhu fondov I doprava (r↑) a v AS–AD posun AD DOPRAVA (Y↑, P↑)!',
+      'Krivka LM sa posunie doprava a r klesne.',
+      'Úroková miera r aj cenová hladina P klesnú.',
+    ],
+    correctIndex: 1,
+    explanation:
+      'Rast investičných výdavkov (+I) je v krátkom období dopytový impulz — v AS–AD posúva AD (NIE SRAS!) doprava, takže rastie Y aj P.',
+    isTrap: true,
+  },
 ]
 

@@ -17,6 +17,8 @@ import { EXAM_QUESTIONS } from '../../data/examQuestions'
 import { Makro2MockExam } from './Makro2MockExam'
 import { Makro1ProverkaTest } from './Makro1ProverkaTest'
 import { CalculationDrill } from './CalculationDrill'
+import { VutExamVariants } from './VutExamVariants'
+import { VariantId } from '../../data/vutExamVariants'
 import { BaseSvgChart } from '../../components/charts/BaseSvgChart'
 import {
   DEFAULT_CHART_BOUNDS,
@@ -31,7 +33,7 @@ import { computeIsLm, ISLM_BOUNDS } from '../IsLmModule/IsLmModule'
 import { computeLaborMarket } from '../InflationLaborModule/InflationLaborModule'
 import { getCyclePoint } from '../BusinessCycleModule/BusinessCycleModule'
 
-type TrainerMode = 'mock-exam' | 'proverka-m1' | 'calc-drill' | 'challenges' | 'quiz'
+type TrainerMode = 'vut-variants' | 'mock-exam' | 'proverka-m1' | 'calc-drill' | 'challenges' | 'quiz'
 
 interface ChallengeDef {
   id: string
@@ -153,11 +155,13 @@ interface ExamTrainerModuleProps {
   bestMakro1Score: number
   bestMakro2Score: number
   solvedCalcCount: number
+  vutVariantBestScores: Partial<Record<VariantId, number>>
   onCompleteChallenge: (id: string) => void
   onSaveQuizScore: (score: number, total: number) => void
   onSaveMakro1Score: (score: number) => void
   onSaveMakro2Score: (score: number) => void
   onSolvedCalc: () => void
+  onSaveVutVariantScore: (variantId: VariantId, score: number) => void
 }
 
 export const ExamTrainerModule: React.FC<ExamTrainerModuleProps> = ({
@@ -166,13 +170,15 @@ export const ExamTrainerModule: React.FC<ExamTrainerModuleProps> = ({
   bestMakro1Score,
   bestMakro2Score,
   solvedCalcCount,
+  vutVariantBestScores,
   onCompleteChallenge,
   onSaveQuizScore,
   onSaveMakro1Score,
   onSaveMakro2Score,
   onSolvedCalc,
+  onSaveVutVariantScore,
 }) => {
-  const [mode, setMode] = useState<TrainerMode>('mock-exam')
+  const [mode, setMode] = useState<TrainerMode>('vut-variants')
   const [activeChallengeId, setActiveChallengeId] = useState<string>(CHALLENGES[0].id)
   const [showHint, setShowHint] = useState(false)
   const [feedback, setFeedback] = useState<{ ok: boolean; msg: string } | null>(null)
@@ -405,7 +411,7 @@ export const ExamTrainerModule: React.FC<ExamTrainerModuleProps> = ({
             </h1>
           </div>
           <p className="text-sm text-slate-600 mt-1">
-            Ukážková skúška z Makro 2 na body (30 b.), vstupná Prověrka z Makro 1 (20 otázok), nekonečný výpočtový trenažér, 8 grafických výziev a 32 rýchloviek.
+            5 ostrých skúškových variant FP VUT (A, B, D, F, G po 50 b.), ukážková skúška (30 b.), Prověrka Makro 1 (20 otázok), nekonečný výpočtový trenažér, 8 grafických výziev a 40 rýchloviek.
           </p>
         </div>
 
@@ -422,6 +428,18 @@ export const ExamTrainerModule: React.FC<ExamTrainerModuleProps> = ({
       <div className="flex flex-wrap gap-1.5 p-1.5 bg-slate-200/70 rounded-2xl">
         <button
           type="button"
+          onClick={() => setMode('vut-variants')}
+          className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold transition-all ${
+            mode === 'vut-variants'
+              ? 'bg-white text-indigo-700 shadow-xs'
+              : 'text-slate-600 hover:text-slate-900'
+          }`}
+        >
+          <Trophy className="w-4 h-4 text-amber-500" />
+          Ostré varianty FP VUT (A, B, D, F, G)
+        </button>
+        <button
+          type="button"
           onClick={() => setMode('mock-exam')}
           className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold transition-all ${
             mode === 'mock-exam'
@@ -430,7 +448,7 @@ export const ExamTrainerModule: React.FC<ExamTrainerModuleProps> = ({
           }`}
         >
           <FileCheck2 className="w-4 h-4" />
-          Ukážková skúška Makro 2 (30 b.)
+          Ukážková skúška (30 b.)
         </button>
         <button
           type="button"
@@ -481,6 +499,14 @@ export const ExamTrainerModule: React.FC<ExamTrainerModuleProps> = ({
           Rýchlovky ({EXAM_QUESTIONS.length} chytákov)
         </button>
       </div>
+
+      {/* NEW: FP VUT REAL EXAM VARIANTS A, B, D, F, G */}
+      {mode === 'vut-variants' && (
+        <VutExamVariants
+          bestScores={vutVariantBestScores}
+          onSaveVariantScore={onSaveVutVariantScore}
+        />
+      )}
 
       {/* NEW: MAKRO 2 MOCK EXAM */}
       {mode === 'mock-exam' && (

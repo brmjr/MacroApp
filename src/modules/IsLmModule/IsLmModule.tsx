@@ -297,7 +297,17 @@ export const IsLmModule: React.FC = () => {
           }}
           className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold bg-violet-50 text-violet-800 border border-violet-200 hover:bg-violet-100 transition-colors"
         >
-          Skúška #16: Reštriktívna monetárna v otvorenej ek.
+          Var F / Skúška #16: Mon. reštrikcia (flex. kurz)
+        </button>
+        <button
+          type="button"
+          onClick={() => {
+            setEconomyMode('open-fixed')
+            setState({ g: 30, t: 0, m: 0, p: 0 })
+          }}
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-50 text-emerald-800 border border-emerald-200 hover:bg-emerald-100 transition-colors"
+        >
+          Var A & G: Expanzia / Cla (fixný kurz → účinné!)
         </button>
         <button
           type="button"
