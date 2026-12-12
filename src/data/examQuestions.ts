@@ -598,5 +598,291 @@ export const EXAM_QUESTIONS: ExamQuestion[] = [
       'Rast investičných výdavkov (+I) je v krátkom období dopytový impulz — v AS–AD posúva AD (NIE SRAS!) doprava, takže rastie Y aj P.',
     isTrap: true,
   },
+  // --- Ďalších 20 otázok priamo z prednášok 1–5 a cvičení ---
+  {
+    id: 'q41',
+    topic: 'Základy & Metódy',
+    question: 'Aký je rozdiel medzi pozitívnou a normatívnou ekonómiou? (Prednáška 1)',
+    options: [
+      'Pozitívna ekonómia rieši len rast HDP, normatívna rieši recesiu.',
+      'Pozitívna ekonómia popisuje a analyzuje realitu takú, aká je; normatívna dáva hodnotové odporúčania, čo by sa malo urobiť.',
+      'Normatívna ekonómia je založená na matematike, pozitívna na politike.',
+      'Medzi nimi nie je žiadny rozdiel.',
+    ],
+    correctIndex: 1,
+    explanation:
+      'Prednáška 1 (slajdy 7–8): Pozitívna = „ako to je“ (testovateľné tvrdenia); Normatívna = „ako by to malo byť“ (hodnotové súdy a odporúčania).',
+  },
+  {
+    id: 'q42',
+    topic: 'Základy & Metódy',
+    question: 'Čo hovorí Walrasov zákon v modeli všeobecnej rovnováhy trhov? (Prednáška 1)',
+    options: [
+      'Ak vzrastie cena, klesne dopytované množstvo.',
+      'Ak je v sústave n trhov vyčistených (n − 1) trhov, potom je nutne vyčistený aj n-tý trh.',
+      'Množstvo peňazí vždy určuje úroveň HDP.',
+      'Rovnováha nastáva len pri nulovej inflácii.',
+    ],
+    correctIndex: 1,
+    explanation:
+      'Prednáška 1 (slajd 13): Vďaka Walrasovmu zákonu stačí v makroekonomickom modeli riešiť (n − 1) trhov — rovnováha na poslednom trhu vyplýva automaticky.',
+  },
+  {
+    id: 'q43',
+    topic: 'Základy & Metódy',
+    question: 'Čo je podstatou Popperovej teórie falzifikácie vo vede a ekonómii? (Prednáška 1)',
+    options: [
+      'Každú ekonomickú teóriu možno definitívne dokázať ako 100 % pravdivú.',
+      'Žiadna teória nie je nikdy definitívne potvrdená — platí len dovtedy, kým nebola platne vyvrátená (falzifikovaná).',
+      'Ekonomické modely nemusia súhlasiť s realitou.',
+      'Teória platí len v uzavretej ekonomike.',
+    ],
+    correctIndex: 1,
+    explanation:
+      'Prednáška 1 (slajd 9): Karl Popper — vedecká teória musí byť vyvrátiteľná (falzifikovateľná) a platí, kým nie je vyvrátená empirickými faktami.',
+  },
+  {
+    id: 'q44',
+    topic: 'Trh peňazí & Transmisia',
+    question: 'Čo opisuje tzv. „pasca likvidity“ (preference likvidity)? (Prednáška 3)',
+    options: [
+      'Pri veľmi nízkej úrokovej miere ľudia očakávajú jej budúci rast (pád cien dlhopisov), držia hotovosť a ďalší rast M už neznižuje úroky.',
+      'Banky majú príliš vysoké povinné rezervy.',
+      'Vláda nemôže vyberať dane v hotovosti.',
+      'Domácnosti investujú 100 % príjmov do akcií.',
+    ],
+    correctIndex: 0,
+    explanation:
+      'Prednáška 3 (slajd 68): V pasci likvidity nepomôže ani masívne vháňanie peňazí do obehu — monetárna politika stráca účinok cez úrokový kanál.',
+    isTrap: true,
+  },
+  {
+    id: 'q45',
+    topic: 'Trh peňazí & Transmisia',
+    question: 'Čo vyjadruje Cambridgeská rovnica peňazí M = k · P · Q? (Prednáška 3)',
+    options: [
+      'Poptávku po peniazoch ako podiel k z nominálneho národného dôchodu (P·Q), pričom k = 1/V.',
+      'Rovnováhu obchodnej bilancie.',
+      'Vzťah medzi nezamestnanosťou a infláciou.',
+      'Výpočet stálého stavu v Solowovom modeli.',
+    ],
+    correctIndex: 0,
+    explanation:
+      'Prednáška 3 (slajd 46) & Cvičenie 5: Koeficient k (cambridgeský koeficient) je prevrátenou hodnotou rýchlosti obratu peňazí V (k = 1/V) a vyjadruje citlivosť dopytu po peniazoch na dôchodok.',
+  },
+  {
+    id: 'q46',
+    topic: 'Trh peňazí & Transmisia',
+    question: 'Čo je podstatou „Cantillonovho efektu“? (Prednáška 3)',
+    options: [
+      'Nové peniaze rovnomerne zvýšia všetky ceny v tú istú sekundu.',
+      'Vplyv nových peňazí na ceny a reálnu ekonomiku závisí od toho, do čích rúk sa dostanú ako prvé.',
+      'Vyššie dane vždy zvyšujú spotrebu.',
+      'Zníženie PMR znižuje peňažnú zásobu.',
+    ],
+    correctIndex: 1,
+    explanation:
+      'Prednáška 3 (slajd 42): Richard Cantillon ukázal, že peňažná emisia mení relatívne ceny podľa toho, kto nové peníze míňa ako prvý.',
+  },
+  {
+    id: 'q47',
+    topic: 'Trh peňazí & Transmisia',
+    question: 'Ktorý pojem označuje radikálny monetárny krok (M. Friedman, 1969) na priame naštartovanie inflácie a dopytu „rozdávaním“ novovytlačených peňazí? (Prednáška 4)',
+    options: [
+      'Efekt vytláčania',
+      'Helikoptérový efekt (helikoptérové peniaze)',
+      'Walrasov zákon',
+      'Parita kúpnej sily',
+    ],
+    correctIndex: 1,
+    explanation:
+      'Prednáška 4 (slajd 55): Milton Friedman popularizoval myšlienku „helikoptérových peňazí“ ako extrémny spôsob podpory agregátneho dopytu a cenovej hladiny.',
+  },
+  {
+    id: 'q48',
+    topic: 'Trh peňazí & Transmisia',
+    question: 'Ktoré 3 hlavné kanály monetárnej transmisie uvádza 4. prednáška?',
+    options: [
+      'Daňový, rozpočtový a colný kanál.',
+      'Kanál úrokových sadzieb, kanál menových kurzov a úverový kanál.',
+      'Frikčný, štrukturálny a cyklický kanál.',
+      'Produkčný, dovozný a populačný kanál.',
+    ],
+    correctIndex: 1,
+    explanation:
+      'Prednáška 4 (slajd 46): Centrálna banka pôsobí na ekonomiku cez kanál úrokových sadzieb, kanál menových kurzov a úverový kanál.',
+  },
+  {
+    id: 'q49',
+    topic: 'IS–LM',
+    question: 'Kde v grafe IS–LM leží bod, v ktorom je trh peňazí v rovnováhe, ale na trhu statkov je PREBYTOK PONUKY nad dopytom? (Cvičenie 5.3 — Bod A)',
+    options: [
+      'Priamo na krivke LM, VPRAVO (nad) krivkou IS.',
+      'Priamo na krivke LM, VĽAVO (pod) krivkou IS.',
+      'Priamo na krivke IS, nad krivkou LM.',
+      'V priesečníku IS a LM.',
+    ],
+    correctIndex: 0,
+    explanation:
+      'Cvičenie 5.3: Na krivke LM je trh peňazí v rovnováhe. Napravo/nad krivkou IS je produkt Y príliš vysoký (alebo úrok r príliš vysoký) → prebytok ponuky statkov nad dopytom!',
+    isTrap: true,
+  },
+  {
+    id: 'q50',
+    topic: 'Keynesiánsky kríž',
+    question: 'Prečo autonómne dane T_A znižujú autonómne výdavky A len v pomere (−c · T_A), a nie o celú sumu T_A? (Cvičenie 4)',
+    options: [
+      'Pretože časť daní by domácnosti aj tak neboli minuli na spotrebu, ale usporili (1 − c).',
+      'Pretože dane neovplyvňujú disponibilný dôchodok.',
+      'Pretože c je vždy väčšie ako 1.',
+      'Pretože dane znižujú iba vládne výdavky G.',
+    ],
+    correctIndex: 0,
+    explanation:
+      'Cvičenie 4: Z 1 Kč vyššej dane domácnosti obmedzia spotrebu len o c Kč (zvyšok 1 − c zníži úspory). Preto je daňový multiplikátor slabší než výdajový!',
+  },
+  {
+    id: 'q51',
+    topic: 'Keynesiánsky kríž',
+    question: 'Ako sa zoradia výdajové multiplikátory 2-, 3- a 4-sektorovej ekonomiky pri rovnakom c (t > 0, m > 0)?',
+    options: [
+      'α₄ > α₃ > α₂',
+      'α₂ > α₃ > α₄ (každý „únik“ — daň t aj dovoz m — zmenšuje multiplikátor)',
+      'α₂ = α₃ = α₄',
+      'α₃ > α₂ > α₄',
+    ],
+    correctIndex: 1,
+    explanation:
+      'Dôchodková daň t a medzný sklon k dovozu m odčerpávajú časť každého prírastku dôchodku mimo domácej spotreby → sklon AD klesá a platí α₂ > α₃ > α₄.',
+  },
+  {
+    id: 'q52',
+    topic: 'Zapožičateľné fondy',
+    question: 'Čo nastane v malej otvorenej ekonomike (čistý dovozca kapitálu), ak sa krajine zhorší rating na B− a vzrastie riziková prémia ψ? (Cvičenie 1.7)',
+    options: [
+      'Krajina si požičia zo zahraničia lacnejšie.',
+      'Efektívna sadzba rastie na (r_W + ψ) → klesajú domáce investície I, znižuje sa dovoz kapitálu a mena depreciuje.',
+      'Svetová bezriziková sadzba r_W klesne na 0 %.',
+      'Riziková prémia nemá na zahraničných investorov žiadny vplyv.',
+    ],
+    correctIndex: 1,
+    explanation:
+      'Cvičenie 1.7: Zahraniční investori vyžadujú za riziko prirážku ψ (r = r_W + ψ). Ak r_W + ψ dosiahne domácu rovnovážnu r_D, krajina nezíska žiadny zahraničný kapitál!',
+  },
+  {
+    id: 'q53',
+    topic: 'Zapožičateľné fondy',
+    question: 'Čo označuje pojem „dvojitý deficit“ (twin deficits) v malej otvorenej ekonomike? (Skúška #17)',
+    options: [
+      'Deficit štátneho rozpočtu zníži národné úspory S → príliv kapitálu → apreciácia meny → vznik schodku obchodnej bilancie (NX < 0).',
+      'Súčasný pokles inflácie a nezamestnanosti.',
+      'Dva štvrťroky poklesu HDP za sebou.',
+      'Súčasný prebytok rozpočtu aj obchodnej bilancie.',
+    ],
+    correctIndex: 0,
+    explanation:
+      'Klasická väzba medzi trhom fondov a grafom NX(ER): rozpočtový deficit (S vľavo) vyvolá príliv kapitálu, apreciáciu meny a obchodný deficit.',
+  },
+  {
+    id: 'q54',
+    topic: 'AS–AD',
+    question: 'Ako odvodíme klesajúcu krivku AD z modelu IS–LM (Keynesov efekt — Cvičenie 5.9)?',
+    options: [
+      'Rast P znižuje reálnu peňažnú zásobu M/P → LM sa posúva doľava → r rastie → investície a Y klesajú.',
+      'Rast P zvyšuje M/P → LM doprava → Y rastie.',
+      'Rast P posúva IS doprava → Y rastie.',
+      'AD sa nedá odvodiť z IS–LM.',
+    ],
+    correctIndex: 0,
+    explanation:
+      'Cvičenie 5.9: Pri fixnej nominálnej M spôsobuje rast cenovej hladiny P pokles reálnej zásoby M/P → posun LM vľavo → vyšší úrok r → pokles Y.',
+  },
+  {
+    id: 'q55',
+    topic: 'AS–AD',
+    question: 'Prečo pri strnulej nominálnej mzde W = 25 000 Kč spôsobí 2 % deflácia (P: 1,0 → 0,98) pokles zamestnanosti a produktu? (Cvičenie 5.10)',
+    options: [
+      'Reálna mzda W/P vzrastie na 25 510,2 Kč → práca je pre firmy reálne drahšia → znížia zamestnanosť a produkciu (pohyb nadol po SRAS).',
+      'Reálna mzda klesne na 24 500 Kč → firmy najímajú viac ľudí.',
+      'Deflácia nemá vplyv na reálnu mzdu.',
+      'Nominálna mzda sa okamžite zdvojnásobí.',
+    ],
+    correctIndex: 0,
+    explanation:
+      'Cvičenie 5.10: W/P = 25 000 / 0,98 = 25 510,2 Kč. Vyššia reálna mzda pri nižších cenách znižuje dopyt firiem po práci, čo vysvetľuje rastúci sklon SRAS!',
+    isTrap: true,
+  },
+  {
+    id: 'q56',
+    topic: 'Nezamestnanosť',
+    question: 'Ako sa líši „pravdivá (stavová)“ a „jevová“ Phillipsova krivka podľa školy racionálnych očakávaní? (Prednáška 5)',
+    options: [
+      'Jevová zobrazuje zdanlivú krátkodobú zameniteľnosť (klesajúca), zatiaľ čo pravdivá (stavová) je vertikálna — dopytová stimulácia nefunguje ani v krátkom období.',
+      'Obe krivky sú horizontálne.',
+      'Pravdivá krivka je rastúca a jevová vertikálna.',
+      'Škola racionálnych očakávaní Phillipsovu krivku vôbec nerieši.',
+    ],
+    correctIndex: 0,
+    explanation:
+      'Prednáška 5 (slajdy 68–70): Ak subjekty netrpia peňažnou ilúziou a vopred započítajú infláciu do miezd a cien, ani krátkodobý trade-off nefunguje.',
+  },
+  {
+    id: 'q57',
+    topic: 'Hospodársky cyklus',
+    question: 'Ktorá teória vysvetľuje hospodárske cykly najmä vlnami technologických inovácií a ponukovými šokmi (posuny AS)? (Prednáška 5)',
+    options: [
+      'Keynesova teória nedostatočného efektívneho dopytu.',
+      'Teória reálnych hospodárskych cyklov (Schumpeter, Kydland, Prescott).',
+      'Teória politického cyklu (Kalecki).',
+      'Merkantilizmus.',
+    ],
+    correctIndex: 1,
+    explanation:
+      'Prednáška 5 (slajdy 81, 84): Real Business Cycle (RBC) a Schumpeter spájajú cykly s inováciami a reálnymi ponukovými šokmi na strane AS.',
+  },
+  {
+    id: 'q58',
+    topic: 'Modely rastu',
+    question: 'Ktorí ekonómovia Chicagskej školy rozpracovali teóriu ľudského kapitálu (investície do vzdelania ako zdroj rastu)? (Prednáška 5)',
+    options: [
+      'Theodore W. Schultz a Gary Becker.',
+      'Irving Fisher a David Hume.',
+      'John Maynard Keynes a Paul Samuelson.',
+      'Franco Modigliani a Thomas Mun.',
+    ],
+    correctIndex: 0,
+    explanation:
+      'Prednáška 5 (slajdy 87–91): T. W. Schultz a nositeľ Nobelovej ceny Gary Becker zaradili vzdelanie a ľudský kapitál medzi kľúčové zdroje ekonomického rastu.',
+  },
+  {
+    id: 'q59',
+    topic: 'Modely rastu',
+    question: 'Aký je rozdiel medzi efektom vyššej miery úspor (s↑) v Solowovom modeli oproti modelu ENDOGÉNNEHO rastu (AK)?',
+    options: [
+      'V Solowovom modeli s↑ zvyšuje len ÚROVEŇ y* (dlhodobé tempo rastu ostáva g); v endogénnom modeli s↑ TRVALO zvyšuje aj tempo rastu (s·a − d)!',
+      'V oboch modeloch s↑ znižuje HDP.',
+      'V Solowovom modeli s↑ trvalo zrýchľuje tempo rastu donekonečna.',
+      'V endogénnom modeli nemajú úspory žiadny vplyv.',
+    ],
+    correctIndex: 0,
+    explanation:
+      'Zásadný skúškový rozdiel medzi Solowovým a AK modelom: bez klesajúcich výnosov z kapitálu (AK model) zrýchľuje vyššia miera úspor dlhodobé tempo rastu trvalo.',
+    isTrap: true,
+  },
+  {
+    id: 'q60',
+    topic: 'IS–LM (otvorená)',
+    question: 'Porovnaj zavedenie dovozných ciel (protekcionizmu) v Mundell–Flemingovom modeli vo FLEXIBILNOM vs. FIXNOM kurze:',
+    options: [
+      'V oboch režimoch rovnako zvýši produkt Y.',
+      'Vo FLEXIBILNOM kurze je neúčinné (apreciácia zmaže rast NX, Y ostáva rovnaké); vo FIXNOM kurze je ÚČINNÉ (CB rozšíri M → rastie NX aj Y!).',
+      'Vo flexibilnom kurze je účinné a vo fixnom neúčinné.',
+      'V oboch režimoch spôsobí depreciáciu meny.',
+    ],
+    correctIndex: 1,
+    explanation:
+      'Porovnanie Varianty G (fixný kurz → účinné) a Varianty E (flexibilný kurz → neúčinné): presne pre toto je dôležité vždy skontrolovať kurzový režim!',
+    isTrap: true,
+  },
 ]
 

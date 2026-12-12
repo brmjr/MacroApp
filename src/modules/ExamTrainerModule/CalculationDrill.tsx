@@ -7,7 +7,10 @@ type DrillCategory =
   | 'real-fx'
   | 'money-mult'
   | 'fiscal-mult'
+  | 'tax-mult'
+  | 'is-point'
   | 'lm-point'
+  | 'fisher'
   | 'solow-y'
   | 'bop-errors'
 
@@ -92,6 +95,61 @@ function generateProblem(cat: DrillCategory): DrillProblem {
         solution: `α = 1 / [1 − ${formatSk(c, 2)}·(1 − ${formatSk(tPct / 100, 2)})] = ${formatSk(alpha, 3)} → ΔY = ${formatSk(alpha, 3)} × ${dG} = ${formatSk(ans, 2)} mld. Kč.`,
       }
     }
+    case 'tax-mult': {
+      const c = randChoice([0.5, 0.6, 0.7, 0.8])
+      const tPct = randChoice([10, 15, 20, 25])
+      const dTr = randChoice([15, 20, 30, 50])
+      const isTax = randChoice([true, false])
+      const mult = c / (1 - c * (1 - tPct / 100))
+      const ans = (isTax ? -1 : 1) * mult * dTr
+      return {
+        category: cat,
+        title: isTax ? 'Daňový multiplikátor (ΔT_A)' : 'Transferový multiplikátor (ΔTR)',
+        formula: isTax ? 'α_T = −c / [1 − c·(1 − t)]' : 'α_TR = +c / [1 − c·(1 − t)]',
+        prompt: isTax
+          ? `Medzný sklon k spotrebe je c = ${formatSk(c, 2)} a sadzba dane t = ${tPct} %. Vláda ZVÝŠI autonómne dane o ΔT_A = ${dTr} mld. Kč. O koľko mld. Kč sa zmení rovnovážny produkt ΔY? (Zadaj vrátane znamienka mínus!)`
+          : `Medzný sklon k spotrebe je c = ${formatSk(c, 2)} a sadzba dane t = ${tPct} %. Vláda ZVÝŠI transferové platby o ΔTR = ${dTr} mld. Kč. O koľko mld. Kč vzrastie rovnovážny produkt ΔY?`,
+        answer: Number(ans.toFixed(2)),
+        tolerance: 0.35,
+        unit: 'mld. Kč',
+        solution: `Multiplikátor = ${isTax ? '−' : '+'}${formatSk(c, 2)} / [1 − ${formatSk(c, 2)}·(1 − ${formatSk(tPct / 100, 2)})] = ${isTax ? '−' : '+'}${formatSk(mult, 3)} → ΔY = ${formatSk(ans, 2)} mld. Kč.`,
+      }
+    }
+    case 'is-point': {
+      const a0 = randChoice([1400, 1800, 2000, 2335])
+      const b = randChoice([80, 100, 120])
+      const c = randChoice([0.5, 0.6, 0.7])
+      const tPct = randChoice([15, 20])
+      const r = randChoice([2, 3, 4])
+      const aR = a0 - b * r
+      const alpha = 1 / (1 - c * (1 - tPct / 100))
+      const ans = alpha * aR
+      return {
+        category: cat,
+        title: 'Konštrukcia bodu krivky IS (Cv. 4.1 & 5.2)',
+        formula: 'A(r) = A₀ − b·r;  Y* = α · A(r)',
+        prompt: `Autonómne výdavky pri r = 0 % sú A₀ = ${a0} mld., celková úroková citlivosť b = ${b}, c = ${formatSk(c, 1)}, daňová sadzba t = ${tPct} %. Vypočítaj rovnovážny produkt Y* na krivke IS pri úrokovej sadzbe r = ${r} %.`,
+        answer: Number(ans.toFixed(1)),
+        tolerance: 5,
+        unit: 'mld.',
+        solution: `A(${r}%) = ${a0} − ${b}·${r} = ${aR} mld.; α = 1/[1 − ${formatSk(c, 1)}·(1 − ${formatSk(tPct / 100, 2)})] = ${formatSk(alpha, 3)} → Y* = ${formatSk(alpha, 3)} × ${aR} = ${formatSk(ans, 1)} mld.`,
+      }
+    }
+    case 'fisher': {
+      const iRate = randChoice([3.5, 5.0, 6.5, 7.2, 8.5, 4.0])
+      const pi = randChoice([1.5, 2.0, 2.5, 3.0, 4.5, 6.0])
+      const ans = iRate - pi
+      return {
+        category: cat,
+        title: 'Fisherova rovnica (Reálna úroková miera r)',
+        formula: 'r = i − π',
+        prompt: `Nominálna úroková sadzba na trhu je i = ${formatSk(iRate, 1)} % a očakávaná miera inflácie je π = ${formatSk(pi, 1)} %. Aká je reálna úroková miera r?`,
+        answer: Number(ans.toFixed(2)),
+        tolerance: 0.05,
+        unit: '%',
+        solution: `r = i − π = ${formatSk(iRate, 1)} % − ${formatSk(pi, 1)} % = ${formatSk(ans, 1)} %.`,
+      }
+    }
     case 'lm-point': {
       const mp = randChoice([1500, 2000, 3000, 350])
       const k = randChoice([0.5, 0.8, 1.0])
@@ -145,13 +203,16 @@ function generateProblem(cat: DrillCategory): DrillProblem {
 }
 
 const CATEGORIES: Array<{ id: DrillCategory; label: string }> = [
-  { id: 'natural-u', label: 'Prirodzená nezamestnanosť (u*)' },
+  { id: 'natural-u', label: 'Prirodzená nezam. (u*)' },
   { id: 'real-fx', label: 'Reálny kurz (ER)' },
-  { id: 'money-mult', label: 'Peňažný multiplikátor (ΔM)' },
-  { id: 'fiscal-mult', label: 'Výdajový multiplikátor (α)' },
-  { id: 'lm-point', label: 'Konštrukcia bodu LM' },
-  { id: 'solow-y', label: 'Solowov stály stav (Y*/L)' },
-  { id: 'bop-errors', label: 'Platební bilance (Chyby)' },
+  { id: 'money-mult', label: 'Peňažný mult. (ΔM)' },
+  { id: 'fiscal-mult', label: 'Výdajový mult. (α_G)' },
+  { id: 'tax-mult', label: 'Daňový / Transf. mult.' },
+  { id: 'is-point', label: 'Bod krivky IS' },
+  { id: 'lm-point', label: 'Bod krivky LM' },
+  { id: 'fisher', label: 'Fisherova rovnica (r)' },
+  { id: 'solow-y', label: 'Solow (Y*/L)' },
+  { id: 'bop-errors', label: 'Platební bilance' },
 ]
 
 interface CalculationDrillProps {

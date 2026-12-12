@@ -120,7 +120,10 @@ export const App: React.FC = () => {
     }))
   }
 
-  const handleSaveVutVariantScore = (variantId: 'A' | 'B' | 'D' | 'F' | 'G', score: number) => {
+  const handleSaveVutVariantScore = (
+    variantId: 'A' | 'B' | 'C' | 'D' | 'E' | 'F' | 'G' | 'H',
+    score: number
+  ) => {
     setProgress((prev) => ({
       ...prev,
       vutVariantBestScores: {

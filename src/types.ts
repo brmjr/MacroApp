@@ -25,14 +25,14 @@ export interface TrainerProgress {
   bestMakro1TestScore?: number
   bestMakro2ExamScore?: number
   solvedCalcCount?: number
-  vutVariantBestScores?: Partial<Record<'A' | 'B' | 'D' | 'F' | 'G', number>>
+  vutVariantBestScores?: Partial<Record<'A' | 'B' | 'C' | 'D' | 'E' | 'F' | 'G' | 'H', number>>
   missedQuestionIds?: string[]
 }
 
 export const DEFAULT_PROGRESS: TrainerProgress = {
   completedChallenges: [],
   bestQuizScore: 0,
-  bestQuizTotal: 40,
+  bestQuizTotal: 60,
   gdpGameBestScore: 0,
   gdpGameTotal: 10,
   visitedModules: ['exam-trainer'],

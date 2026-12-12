@@ -123,6 +123,46 @@ const CHALLENGES: ChallengeDef[] = [
       'Koruna začína na 25,00 CZK/EUR v plávajúcom režime. Pomocou rozhodnutia ČNB alebo nastavenia kurzu dosiahni kurz pod 24,00 CZK/EUR a správne urči, ako sa tento jav nazýva a koho zvýhodní.',
     hint: 'Nižšie číslo (pod 24,00) = silnejšia CZK = apreciace v plávajúcom režime; získavajú z nej importéri a dovolenkári.',
   },
+  {
+    id: 'lf-twin-deficit',
+    number: 9,
+    title: 'Dvojitý deficit (Zapožičateľné fondy)',
+    moduleTag: 'Makro 2 · Skúška #17',
+    isNew: true,
+    prompt:
+      'Malá otvorená ekonomika začína vo vyrovnanom stave (S = I pri r_W = 4 %). Nasimuluj deficit štátneho rozpočtu (S_pub < 0) tak, aby krajina dovážala aspoň 120 mld. zahraničného kapitálu a reálny kurz ER klesol pod 0,90.',
+    hint: 'Posuň verejné úspory S_pub do záporu (napr. −150 mld.): krivka S ide doľava → I > S → dovoz kapitálu a reálna apreciácia (pokles ER).',
+  },
+  {
+    id: 'kc-3sector',
+    number: 10,
+    title: 'Multiplikátor v Keynesiánskom kríži (3 sekt.)',
+    moduleTag: 'Makro 2 · Keynesiánsky kríž',
+    isNew: true,
+    prompt:
+      'V 3-sektorovej ekonomike (C_A = 200, I = 400, c = 0,7, t = 20 % ⇒ α = 2,27) začni pri G = 200 (Y* = 1818 mld.). Zvýš vládne výdavky G tak, aby rovnovážny produkt Y* presiahol 2 350 mld.',
+    hint: 'Každých +100 mld. do G zvýši produkt o 227 mld. (α = 2,27). Vyskúšaj G ≥ 440 mld.',
+  },
+  {
+    id: 'solow-saving',
+    number: 11,
+    title: 'Solowov stály stav & Úspory (Var A #6)',
+    moduleTag: 'Makro 2 · Solowov model',
+    isNew: true,
+    prompt:
+      'V Solowovom modeli (d = 5 %, n = 0,1 %, A = 0,765, pôvodne s = 20 % ⇒ k* = 9,0) zvýš mieru úspor s tak, aby k* presiahol 14,0, a správne urči, čo sa stane s dlhodobým tempom rastu y* v novom stálom stave.',
+    hint: 'Posuň mieru úspor s nad 25 % (napr. 27 %) a pamätaj: v novom stálom stave sa dlhodobé tempo rastu y* NEMENÍ (ostáva 0 bez tech. pokroku)!',
+  },
+  {
+    id: 'mf-open-rest',
+    number: 12,
+    title: 'Mundell–Fleming: Mon. reštrikcia (Sk. #16)',
+    moduleTag: 'Makro 2 · IS–LM–BP (Flex.)',
+    isNew: true,
+    prompt:
+      'Malá otvorená ekonomika v PLÁVAJÚCOM kurze (r = r_W = 5 %). Zníž peňažnú zásobu M tak, aby produkt Y klesol pod 80, a správne urči dopad na kurz a čistý export NX.',
+    hint: 'Nastav M ≤ −24 → tlak na r > r_W → príliv kapitálu → APRECIÁCIA meny → pokles čistého exportu NX!',
+  },
 ]
 
 const LABOR_MINI_BOUNDS: ChartBounds = {
@@ -217,6 +257,14 @@ export const ExamTrainerModule: React.FC<ExamTrainerModuleProps> = ({
   const [c8Term, setC8Term] = useState<'apreciace' | 'depreciace' | 'revalvace' | 'devalvace' | null>(null)
   const [c8Winner, setC8Winner] = useState<'exporter' | 'importer' | null>(null)
 
+  // New Makro 2 challenge states (#9 - #12)
+  const [c9Budget, setC9Budget] = useState(0)
+  const [c10G, setC10G] = useState(200)
+  const [c11S, setC11S] = useState(20)
+  const [c11GrowthPick, setC11GrowthPick] = useState<'up' | 'down' | 'same' | null>(null)
+  const [c12M, setC12M] = useState(0)
+  const [c12FxPick, setC12FxPick] = useState<'apr-down' | 'dep-up' | null>(null)
+
   // Quiz state
   const [topicFilter, setTopicFilter] = useState<string>('Všetky')
   const [qIndex, setQIndex] = useState(0)
@@ -249,6 +297,14 @@ export const ExamTrainerModule: React.FC<ExamTrainerModuleProps> = ({
   const m4 = computeIsLm({ g: c4G, t: 0, m: c4M, p: 0 })
   const m5 = computeIsLm({ g: c5G, t: 0, m: c5M, p: 0 })
   const m6 = computeLaborMarket(c6MinWage, 0)
+
+  // Computed metrics for Makro 2 challenges (#9 - #12)
+  const c9CapitalImport = Math.max(0, -c9Budget) // at r_W = 4%, S0=I0=550, budget deficit = direct capital import
+  const c9Er = 1.1 + c9Budget / 500
+  const c10Alpha = 1 / (1 - 0.7 * 0.8) // 2.2727
+  const c10Y = c10Alpha * (600 + c10G)
+  const c11KStar = Math.pow(((c11S / 100) * 0.765) / 0.051, 2)
+  const c12YOpen = 100 + 0.9 * c12M
 
   const evaluateChallenge = () => {
     let ok = false
@@ -309,6 +365,34 @@ export const ExamTrainerModule: React.FC<ExamTrainerModuleProps> = ({
         msg = ok
           ? `Skvelá práca! Kurz ${formatSk(c8Rate, 2)} CZK/EUR znamená v plávajúcom režime APRECIÁCIU CZK, z ktorej profitujú najmä importéri a dovolenkári.`
           : 'Skontroluj všetky 3 podmienky: kurz pod 24,00 CZK/EUR, správny pojem pre plávajúci režim a správny subjekt, ktorý z posilnenia koruny profituje.'
+        break
+
+      case 'lf-twin-deficit':
+        ok = c9CapitalImport >= 120 && c9Er < 0.9
+        msg = ok
+          ? `Výborne! Deficit ${c9Budget} mld. vyvolal dovoz kapitálu ${c9CapitalImport} mld. a reálnu apreciáciu na ER = ${formatSk(c9Er, 2)} (< 0,90) — klasický dvojitý deficit (Skúška #17)!`
+          : `Aktuálne dovoz kapitálu = ${c9CapitalImport} mld. (cieľ ≥ 120) a ER = ${formatSk(c9Er, 2)} (cieľ < 0,90). Zvýš rozpočtový deficit (S_pub do záporu).`
+        break
+
+      case 'kc-3sector':
+        ok = c10Y > 2350
+        msg = ok
+          ? `Skvelé! Pri G = ${c10G} mld. dosiahol rovnovážny produkt Y* = ${formatSk(c10Y, 1)} mld. (> 2 350 mld.) vďaka multiplikátoru α = 2,27.`
+          : `Aktuálny rovnovážny produkt Y* = ${formatSk(c10Y, 1)} mld. (cieľ > 2 350 mld.). Zvýš vládne výdavky G.`
+        break
+
+      case 'solow-saving':
+        ok = c11KStar > 14 && c11GrowthPick === 'same'
+        msg = ok
+          ? `Presne tak! Pri s = ${c11S} % vzrástol kapitál na k* = ${formatSk(c11KStar, 2)} (> 14), no dlhodobé tempo rastu y* v novom stálom stave sa NEMENÍ!`
+          : `Aktuálne k* = ${formatSk(c11KStar, 2)} (cieľ > 14,0) a nezabudni správne vybrať dopad na dlhodobé tempo rastu v novom stálom stave.`
+        break
+
+      case 'mf-open-rest':
+        ok = c12YOpen < 80 && c12FxPick === 'apr-down'
+        msg = ok
+          ? `Perfektné! Reštriktívna monetárna politika (M = ${c12M}) znížila produkt na Y = ${formatSk(c12YOpen, 1)} cez apreciáciu meny a pokles čistého exportu NX (Skúška #16)!`
+          : `Aktuálne Y = ${formatSk(c12YOpen, 1)} (cieľ < 80) a skontroluj správny mechanizmus cez kurz a NX.`
         break
     }
 
@@ -422,7 +506,7 @@ export const ExamTrainerModule: React.FC<ExamTrainerModuleProps> = ({
             </h1>
           </div>
           <p className="text-sm text-slate-600 mt-1">
-            5 ostrých skúškových variant FP VUT (A, B, D, F, G po 50 b.), ukážková skúška (30 b.), Prověrka Makro 1 (20 otázok), nekonečný výpočtový trenažér, 8 grafických výziev a 40 rýchloviek.
+            8 skúškových variant FP VUT (A–H po 50 b.), Náhodný mix & Chyby, ukážková skúška (30 b.), Prověrka Makro 1 (20 otázok), 10 typov výpočtov, 12 grafických výziev a 60 rýchloviek.
           </p>
         </div>
 
@@ -447,7 +531,7 @@ export const ExamTrainerModule: React.FC<ExamTrainerModuleProps> = ({
           }`}
         >
           <Trophy className="w-4 h-4 text-amber-500" />
-          Ostré varianty FP VUT (A, B, D, F, G)
+          Ostré varianty FP VUT (A–H)
         </button>
         <button
           type="button"
@@ -507,7 +591,7 @@ export const ExamTrainerModule: React.FC<ExamTrainerModuleProps> = ({
           }`}
         >
           <Target className="w-4 h-4" />
-          Grafické výzvy ({completedChallenges.length}/8)
+          Grafické výzvy ({completedChallenges.length}/{CHALLENGES.length})
         </button>
         <button
           type="button"
@@ -904,6 +988,161 @@ export const ExamTrainerModule: React.FC<ExamTrainerModuleProps> = ({
                         Český importér / dovolenkár (platí v EUR)
                       </button>
                     </div>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {activeChallengeId === 'lf-twin-deficit' && (
+              <div className="space-y-4 bg-slate-50 p-4 rounded-xl border border-slate-200">
+                <div className="grid grid-cols-3 gap-3 text-center font-mono text-xs">
+                  <div className="p-2.5 rounded-xl bg-white border border-slate-200">
+                    <div className="font-sans text-[11px] text-slate-500">Rozpočet (S_pub)</div>
+                    <div className="text-base font-extrabold text-rose-700">{c9Budget} mld.</div>
+                  </div>
+                  <div className="p-2.5 rounded-xl bg-white border border-slate-200">
+                    <div className="font-sans text-[11px] text-slate-500">Dovoz kapitálu</div>
+                    <div className="text-base font-extrabold text-amber-700">{c9CapitalImport} mld.</div>
+                  </div>
+                  <div className="p-2.5 rounded-xl bg-white border border-slate-200">
+                    <div className="font-sans text-[11px] text-slate-500">Reálny kurz ER</div>
+                    <div className="text-base font-extrabold text-indigo-700">{formatSk(c9Er, 2)}</div>
+                  </div>
+                </div>
+                <SliderControl
+                  label="Saldo štátneho rozpočtu (cieľ: dovoz kap. ≥ 120 mld., ER < 0,90)"
+                  symbol="S_pub"
+                  value={c9Budget}
+                  min={-240}
+                  max={100}
+                  step={10}
+                  unit=" mld."
+                  accentColor="rose"
+                  onChange={setC9Budget}
+                />
+              </div>
+            )}
+
+            {activeChallengeId === 'kc-3sector' && (
+              <div className="space-y-4 bg-slate-50 p-4 rounded-xl border border-slate-200">
+                <div className="grid grid-cols-3 gap-3 text-center font-mono text-xs">
+                  <div className="p-2.5 rounded-xl bg-white border border-slate-200">
+                    <div className="font-sans text-[11px] text-slate-500">Multiplikátor α₃</div>
+                    <div className="text-base font-extrabold text-violet-700">{formatSk(c10Alpha, 2)}</div>
+                  </div>
+                  <div className="p-2.5 rounded-xl bg-white border border-slate-200">
+                    <div className="font-sans text-[11px] text-slate-500">Autonómne A</div>
+                    <div className="text-base font-extrabold text-slate-800">{600 + c10G} mld.</div>
+                  </div>
+                  <div className="p-2.5 rounded-xl bg-white border border-slate-200">
+                    <div className="font-sans text-[11px] text-slate-500">Rovnovážny Y*</div>
+                    <div className="text-base font-extrabold text-indigo-700">{formatSk(c10Y, 0)} mld.</div>
+                  </div>
+                </div>
+                <SliderControl
+                  label="Vládne výdavky G (cieľ: Y* > 2 350 mld.)"
+                  symbol="G"
+                  value={c10G}
+                  min={100}
+                  max={700}
+                  step={20}
+                  unit=" mld."
+                  accentColor="blue"
+                  onChange={setC10G}
+                />
+              </div>
+            )}
+
+            {activeChallengeId === 'solow-saving' && (
+              <div className="space-y-4 bg-slate-50 p-4 rounded-xl border border-slate-200">
+                <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-sm">
+                  <span>Miera úspor s = <strong>{c11S} %</strong></span>
+                  <span>Kapitál v stálom stave k* = <strong className="text-violet-700">{formatSk(c11KStar, 2)}</strong> (cieľ &gt; 14,0)</span>
+                </div>
+                <SliderControl
+                  label="Miera úspor (d = 5 %, n = 0,1 %)"
+                  symbol="s"
+                  value={c11S}
+                  min={10}
+                  max={35}
+                  step={1}
+                  unit=" %"
+                  accentColor="emerald"
+                  onChange={setC11S}
+                />
+                <div className="space-y-2">
+                  <div className="text-xs font-bold text-slate-700">
+                    Čo sa stane s DLHODOBÝM tempom rastu y* v novom stálom stave?
+                  </div>
+                  <div className="flex flex-wrap gap-2">
+                    {(
+                      [
+                        { id: 'up', label: 'Trvalo vzrastie ↑' },
+                        { id: 'same', label: 'Nemení sa (zostáva g / 0) —' },
+                        { id: 'down', label: 'Trvalo klesne ↓' },
+                      ] as const
+                    ).map((o) => (
+                      <button
+                        key={o.id}
+                        type="button"
+                        onClick={() => setC11GrowthPick(o.id)}
+                        className={`px-3 py-2 rounded-lg text-xs font-bold border ${
+                          c11GrowthPick === o.id
+                            ? 'bg-indigo-600 text-white border-indigo-600'
+                            : 'bg-white text-slate-700 border-slate-200'
+                        }`}
+                      >
+                        {o.label}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {activeChallengeId === 'mf-open-rest' && (
+              <div className="space-y-4 bg-slate-50 p-4 rounded-xl border border-slate-200">
+                <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-sm">
+                  <span>Peňažná zásoba ΔM = <strong>{c12M}</strong></span>
+                  <span>Produkt v otvorenej ek. Y = <strong className="text-indigo-700">{formatSk(c12YOpen, 1)}</strong> (cieľ &lt; 80)</span>
+                </div>
+                <SliderControl
+                  label="Zmena peňažnej zásoby (plávajúci kurz, r = r_W = 5 %)"
+                  symbol="ΔM"
+                  value={c12M}
+                  min={-40}
+                  max={20}
+                  step={2}
+                  accentColor="amber"
+                  onChange={setC12M}
+                />
+                <div className="space-y-2">
+                  <div className="text-xs font-bold text-slate-700">
+                    Aký mechanizmus spôsobí pokles produktu Y v otvorenej ekonomike?
+                  </div>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                    <button
+                      type="button"
+                      onClick={() => setC12FxPick('apr-down')}
+                      className={`p-3 rounded-lg text-xs font-bold border text-left ${
+                        c12FxPick === 'apr-down'
+                          ? 'bg-indigo-600 text-white border-indigo-600'
+                          : 'bg-white text-slate-700 border-slate-200'
+                      }`}
+                    >
+                      Prílev kapitálu → APRECIÁCIA meny → pokles čistého exportu NX
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setC12FxPick('dep-up')}
+                      className={`p-3 rounded-lg text-xs font-bold border text-left ${
+                        c12FxPick === 'dep-up'
+                          ? 'bg-indigo-600 text-white border-indigo-600'
+                          : 'bg-white text-slate-700 border-slate-200'
+                      }`}
+                    >
+                      Odliv kapitálu → DEPRECIÁCIA meny → rast čistého exportu NX
+                    </button>
                   </div>
                 </div>
               </div>

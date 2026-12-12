@@ -22,7 +22,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 }) => {
   const { lang, setLang } = useLanguage()
   const challengesDone = progress.completedChallenges.length
-  const totalChallenges = 8
+  const totalChallenges = 12
   const quizPct =
     progress.bestQuizTotal > 0
       ? Math.round((progress.bestQuizScore / progress.bestQuizTotal) * 100)

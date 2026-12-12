@@ -104,10 +104,10 @@ export const VutExamVariants: React.FC<VutExamVariantsProps> = ({
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h2 className="text-base sm:text-lg font-extrabold text-slate-900">
-              Ostré skúškové varianty FP VUT v Brně (50 bodov)
+              Ostré & tréningové varianty FP VUT v Brně (8 variant po 50 b.)
             </h2>
             <p className="text-xs text-slate-500">
-              Všetkých 5 reálnych zadaní (A, B, D, F, G) z tvojej zložky — ekonomicky overené riešenia vrátane opráv chýb zo študentských PDF.
+              5 reálnych skúškových variant (A, B, D, F, G) + 3 nové tréningové varianty (C, E, H) pokrývajúce všetky prednášky 1–5.
             </p>
           </div>
           <div className="flex items-center gap-2">

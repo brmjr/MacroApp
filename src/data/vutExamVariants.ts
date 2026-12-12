@@ -1,4 +1,4 @@
-export type VariantId = 'A' | 'B' | 'D' | 'F' | 'G'
+export type VariantId = 'A' | 'B' | 'C' | 'D' | 'E' | 'F' | 'G' | 'H'
 
 export type MatrixOption = 'up' | 'down' | 'same' | 'yes' | 'no'
 
@@ -803,6 +803,439 @@ export const VUT_EXAM_VARIANTS: VutExamVariant[] = [
         ],
         summaryExplanation:
           'Ve FIXNÍM kurzu protekcionismus posune IS* doprava a nucená intervence CB (+M) posune LM* doprava → kurz se nezmění, ale čistý export NX i produkt Y rostou (na rozdíl od plovoucího kurzu, kde by ji neutralizovala apreciace!).',
+      },
+    ],
+  },
+
+  // ===================== VARIANTA C (TRÉNINKOVÁ Z PŘEDNÁŠEK) =====================
+  {
+    id: 'C',
+    title: 'Varianta C (Nová)',
+    dateLabel: 'Tréninková · Predn. 1–5',
+    subtitle: 'Walrasův zákon, Past likvidity, +I v ZF, Solow (+tech. pokrok g), Mon. exp., M–F fisk. flex.',
+    ynQuestions: [
+      {
+        number: 1,
+        points: 2,
+        statement:
+          'Podle Walrasova zákona platí, že je-li v soustavě n trhů vyčištěno (n − 1) trhů, pak je nutně vyčištěn i n-tý trh.',
+        correct: 'ANO',
+        explanation:
+          'Přesná definice Walrasova zákona z 1. přednášky — proto v modelu všeobecné rovnováhy stačí sledovat (n − 1) trhů.',
+      },
+      {
+        number: 2,
+        points: 2,
+        statement:
+          'Pozitivní ekonomie dává hodnotová doporučení, jak by měla ekonomika správně fungovat a co má vláda udělat.',
+        correct: 'NE',
+        explanation:
+          'To je definice NORMATIVNÍ ekonomie! Pozitivní ekonomie popisuje a analyzuje ekonomiku takovou, jaká skutečně je (bez hodnotových soudů).',
+      },
+    ],
+    mcQuestions: [
+      {
+        number: 3,
+        points: 3,
+        question: 'Co vyjadřuje tzv. „past likvidity“ (preference likvidity) na trhu peněz (3. přednáška)?',
+        options: [
+          'Když úroková míra klesne pod „normální“ úroveň, lidé očekávají její budoucí růst (pokles cen dluhopisů), drží hotovost a další zvyšování M už nesnižuje úrokovou míru.',
+          'Když centrální banka zvýší povinné rezervy na 100 %.',
+          'Když inflace přesáhne 50 % měsíčně.',
+          'Když domácnosti přestanou používat hotovost.',
+          'Žádná z výše uvedených odpovědí není správná.',
+        ],
+        correctIndex: 0,
+        explanation:
+          'V pasti likvidity (Keynes) je křivka LM téměř horizontální — spekulanti raději drží likvidní peníze než dluhopisy, takže monetární expanze ztrácí účinnost.',
+      },
+      {
+        number: 4,
+        points: 3,
+        question: 'Co říká tzv. Cantillonův efekt v dějinách kvantitativní teorie peněz (3. přednáška)?',
+        options: [
+          'Peníze nikdy neovlivňují cenovou hladinu.',
+          'Vliv nových peněz na ceny a reálnou ekonomiku závisí na tom, do čích rukou se peníze dostanou jako první.',
+          'Cenová hladina vždy klesá s růstem peněžní zásoby.',
+          'Úroková míra je rovna tempu růstu populace.',
+          'Žádná z výše uvedených odpovědí není správná.',
+        ],
+        correctIndex: 1,
+        explanation:
+          'Richard Cantillon (1680–1734) ukázal, že nově emitované peníze nepůsobí na všechny ceny rovnoměrně hned — nejprve těží ti, kdo je dostanou první.',
+      },
+    ],
+    analyticalTasks: [
+      {
+        number: 5,
+        points: 8,
+        topic: 'Trh zapůjčitelných fondů — Růst domácích investic (+I, Cvičení 1.6)',
+        scenario:
+          'Malá otevřená ekonomika v dlouhém období (r = r*, původně S = I). Zavedení investičních pobídek a technologických inovací zvýší poptávku po investicích (I₀ → I₁).',
+        graphChecklist: [
+          'Křivka I se posouvá DOPRAVA (I₀ → I₁).',
+          'Při pevné světové r* převyšují investice národní úspory (I₁ > S) → země se stává čistým DOVOZCEM kapitálu (S − I klesá do záporu).',
+          'Příliv kapitálu způsobí reálnou APRECIACI měny → čistý export NX klesá.',
+        ],
+        matrixTitle: 'Dopady růstu domácích investic (+I) v malé otevřené ekonomice:',
+        matrixRows: [
+          { id: 'nx', variable: 'Čistý export (NX)', kind: 'direction', correct: 'down' },
+          { id: 'nco', variable: 'Čistý kapitálový odliv (S − I)', kind: 'direction', correct: 'down' },
+          { id: 'rd', variable: 'Domácí úroková sazba (r = r*)', kind: 'direction', correct: 'same' },
+          { id: 'rw', variable: 'Světová úroková sazba r*', kind: 'direction', correct: 'same' },
+        ],
+        summaryExplanation:
+          'Posun I doprava při dané r* vytváří potřebu zahraničního kapitálu (dovoz kapitálu roste, S−I klesá), měna apreciuje a čistý export NX klesá.',
+      },
+      {
+        number: 6,
+        points: 10,
+        topic: 'Solowův model — Exogenní technologický pokrok (g↑)',
+        scenario:
+          'V Solowově modelu dojde k trvalému zvýšení tempa exogenního technologického pokroku (g > 0, efektivní práce L·E). Urči dopady:',
+        graphChecklist: [
+          'Jediný faktor v Solowově modelu, který dokáže TRVALE zvyšovat produkt na pracovníka Y/L i spotřebu na pracovníka C/L.',
+          'Ve stálém stavu na jednotku efektivní práce (K/LE) roste Y/L tempem g a celkové HDP tempem (n + g).',
+        ],
+        matrixTitle: 'Dopady trvalého technologického pokroku (g > 0) v Solowově modelu:',
+        matrixRows: [
+          { id: 'y', variable: 'HDP na pracovníka v čase (Y/L)', kind: 'direction', correct: 'up' },
+          { id: 'g', variable: 'Dlouhodobé tempo růstu HDP/pracovníka (= g)', kind: 'direction', correct: 'up' },
+          { id: 'd', variable: 'Míra opotřebení kapitálu (d)', kind: 'direction', correct: 'same' },
+        ],
+        summaryExplanation:
+          'Exogenní technologický pokrok g je v Solowově modelu jediným zdrojem trvalého růstu životní úrovně (Y/L roste trvale tempem g).',
+      },
+      {
+        number: 7,
+        points: 12,
+        topic: 'Uzavřená ekonomika — Monetární expanze (+M) v krátkém období',
+        scenario:
+          'Centrální banka provede MONETÁRNÍ EXPANZI (+M) v uzavřené ekonomice v krátkém období. Sleduj trh peněz, IS–LM, Keynesiánský kříž a AS–AD:',
+        graphChecklist: [
+          'Trh peněz: svislá Ms/P doprava → úroková sazba r klesá.',
+          'IS–LM: LM doprava → r klesá → investice I(r) rostou → rovnovážný produkt Y roste!',
+          'Keynesiánský kříž: vyšší investice I posouvají AD nahoru k novému Y₁.',
+          'AS–AD (krátké období): AD doprava → Y roste, cenová hladina P roste.',
+        ],
+        matrixTitle: 'Dopady monetární expanze (+M) v uzavřené ekonomice (krátké období):',
+        matrixRows: [
+          { id: 'y', variable: 'Rovnovážný produkt Y', kind: 'direction', correct: 'up' },
+          { id: 'r', variable: 'Úroková sazba r', kind: 'direction', correct: 'down' },
+          { id: 'i', variable: 'Soukromé investice I', kind: 'direction', correct: 'up' },
+        ],
+        summaryExplanation:
+          'Na rozdíl od fiskální expanze monetární expanze snižuje úrokovou sazbu r, takže soukromé investice I ROSTOU (nedochází k vytěsňování!).',
+      },
+      {
+        number: 8,
+        points: 10,
+        topic: 'Mundell–Fleming — Fiskální expanze v režimu FLEXIBILNÍCH kurzů',
+        scenario:
+          'Malá otevřená ekonomika v režimu FLEXIBILNÍCH měnových kurzů. Vláda provede FISKÁLNÍ EXPANZI (+G).',
+        graphChecklist: [
+          'IS* se posune DOPRAVA → vzniká tlak na růst r > r* → příliv zahraničního kapitálu.',
+          'Měna APRECIUJE (reálný kurz v Mankiwově konvenci roste) → čistý export NX klesá → apreciace zcela vytlačí fiskální stimul!',
+          'Produkt Y se vrací přesně na původní úroveň danou svislou křivkou LM*!',
+        ],
+        matrixTitle: 'Dopady fiskální expanze ve FLEXIBILNÍM kurzu (M–F):',
+        matrixRows: [
+          { id: 'er', variable: 'Reálný měnový kurz (Mankiw: apreciace = růst)', kind: 'direction', correct: 'up' },
+          { id: 'nx', variable: 'Čistý export (NX)', kind: 'direction', correct: 'down' },
+          { id: 'y', variable: 'Rovnovážný důchod (produkt Y)', kind: 'direction', correct: 'same' },
+          { id: 'eff', variable: 'Je fiskální politika ve flexibilním kurzu účinná?', kind: 'yesno', correct: 'no' },
+        ],
+        summaryExplanation:
+          'Ve flexibilních kurzech a při dokonalé mobilitě kapitálu je fiskální politika ZCELA NEÚČINNÁ — 100 % vytěsnění čistého exportu přes apreciaci měny.',
+      },
+    ],
+  },
+
+  // ===================== VARIANTA E (TRÉNINKOVÁ Z PŘEDNÁŠEK) =====================
+  {
+    id: 'E',
+    title: 'Varianta E (Nová)',
+    dateLabel: 'Tréninková · Predn. 1–5',
+    subtitle: 'Racionální očekávání, RBC teorie, Riziková prémie ψ, Solow (n↓), M–F protekcionismus (flex.)',
+    ynQuestions: [
+      {
+        number: 1,
+        points: 2,
+        statement:
+          'Podle školy racionálních očekávání je pravdivá (stavová) Phillipsova křivka vertikální nejen v dlouhém, ale i v krátkém období.',
+        correct: 'ANO',
+        explanation:
+          '5. přednáška (slajd 69): pokud ekonomické subjekty nepodléhají peněžní iluzi a tvoří racionální očekávání, očekávaná poptávková stimulace je neúčinná už v krátkém období.',
+      },
+      {
+        number: 2,
+        points: 2,
+        statement:
+          'Podle Popperovy teorie falzifikace lze ekonomickou teorii jediným úspěšným pozorováním navždy a definitivně potvrdit.',
+        correct: 'NE',
+        explanation:
+          '1. přednáška (slajd 9): Karl Popper — žádná teorie není nikdy definitivně potvrzena, je vždy jen ve stadiu, kdy nebyla platně vyvrácena (falzifikována).',
+      },
+    ],
+    mcQuestions: [
+      {
+        number: 3,
+        points: 3,
+        question: 'Co je podstatou „Teorie reálných hospodářských cyklů“ (Schumpeter, Kydland, Prescott — 5. přednáška)?',
+        options: [
+          'Cykly jsou způsobeny výhradně chybami centrální banky při řízení peněžní zásoby.',
+          'Cykly jsou vyvolány reálnými nabídkovými šoky (zejména technologickými inovacemi posouvajícími AS).',
+          'Cykly vznikají pouze před parlamentními volbami.',
+          'Cykly neexistují v otevřené ekonomice.',
+          'Žádná z výše uvedených odpovědí není správná.',
+        ],
+        correctIndex: 1,
+        explanation:
+          '5. přednáška (slajd 81): Teorie reálných hospodářských cyklů (RBC) vidí příčinu výkyvů na straně nabídky (AS) — převratné inovace a technologické šoky.',
+      },
+      {
+        number: 4,
+        points: 3,
+        question: 'Co doporučuje monetaristické „Zlaté pravidlo měnového růstu“ (Milton Friedman — 3. přednáška)?',
+        options: [
+          'Centrální banka má tisknout peníze maximální rychlostí při každém zpomalení.',
+          'Tempo růstu peněžní zásoby má být dlouhodobě stabilní (cca 3–5 %) a odpovídat tempu růstu reálného produktu.',
+          'Měna musí být kryta 100 % zlatem.',
+          'Úrokové sazby musí být navždy nulové.',
+          'Žádná z výše uvedených odpovědí není správná.',
+        ],
+        correctIndex: 1,
+        explanation:
+          '3. přednáška (slajd 39): Stabilní pravidlo měnového růstu (~3–5 % ročně) odpovídající růstu potenciálního produktu minimalizuje inflaci i monetární cykly.',
+      },
+    ],
+    analyticalTasks: [
+      {
+        number: 5,
+        points: 8,
+        topic: 'Trh zapůjčitelných fondů — Riziková prémie státu (ψ↑, Cvičení 1.7)',
+        scenario:
+          'Malá otevřená ekonomika je čistým dovozcem kapitálu. Zhoršení ratingu státu (např. na B−) zvýší rizikovou prémii ψ, takže investoři požadují úrok r = r* + ψ.',
+        graphChecklist: [
+          'Efektivní úroková hladina pro domácí ekonomiku se posouvá NAHORU z r* na (r* + ψ).',
+          'Vyšší domácí úroková sazba utlumí domácí investice I (pohyb po křivce I nahoru/doleva).',
+          'Dovoz kapitálu se zmenšuje (S − I roste) → měna depreciuje → čistý export NX roste.',
+        ],
+        matrixTitle: 'Dopady nárůstu rizikové prémie státu (ψ↑):',
+        matrixRows: [
+          { id: 'rd', variable: 'Domácí úroková sazba (r = r* + ψ)', kind: 'direction', correct: 'up' },
+          { id: 'rw', variable: 'Světová bezriziková sazba r*', kind: 'direction', correct: 'same' },
+          { id: 'inv', variable: 'Domácí investice I', kind: 'direction', correct: 'down' },
+          { id: 'nx', variable: 'Čistý export (NX)', kind: 'direction', correct: 'up' },
+        ],
+        summaryExplanation:
+          'Rizikový stát musí za zahraniční kapitál platit vyšší sazbu (r* + ψ). To tlumí investice, snižuje příliv kapitálu, oslabuje měnu a zvedá čistý export.',
+      },
+      {
+        number: 6,
+        points: 10,
+        topic: 'Solowův model — Pokles tempa růstu populace (n↓)',
+        scenario:
+          'V ekonomice klesne tempo růstu populace (n₀ → n₁). Urči dopady v Solowově modelu:',
+        graphChecklist: [
+          'Přímka (d + n)·k se otočí DOLŮ (plošší sklon).',
+          'Nový průsečík s investicemi s·f(k) leží více VPRAVO → na každého pracovníka připadá více kapitálu (k* roste) a vyšší HDP/obyvatele (y* roste).',
+          'Tempo růstu celkového HDP (= n + g) ale ve stálém stavu KLESÁ!',
+        ],
+        matrixTitle: 'Dopady poklesu růstu populace (n↓) v Solowově modelu:',
+        matrixRows: [
+          { id: 'y', variable: 'HDP na obyvatele ve stálém stavu (y*)', kind: 'direction', correct: 'up' },
+          { id: 'k', variable: 'Kapitál na obyvatele (k*)', kind: 'direction', correct: 'up' },
+          { id: 'g', variable: 'Tempo růstu celkového HDP (= n + g)', kind: 'direction', correct: 'down' },
+        ],
+        summaryExplanation:
+          'Nižší růst populace znamená méně „ředění“ kapitálu → vyšší k* i y*, ale pomalejší růst celkového objemu ekonomiky (n + g).',
+      },
+      {
+        number: 7,
+        points: 12,
+        topic: 'Uzavřená ekonomika — Fiskální restrikce (−G / +T)',
+        scenario:
+          'Vláda provede FISKÁLNÍ RESTRIKCI (−G) v uzavřené ekonomice v krátkém období. Urči dopady napříč modely (Kříž, Trh peněz, IS–LM, Zapůjčitelné fondy):',
+        graphChecklist: [
+          'Keynesiánský kříž: AD klesá dolů → produkt Y klesá.',
+          'Trh peněz: nižší Y snižuje Md → úroková sazba r klesá.',
+          'IS–LM: IS doleva → Y klesá, r klesá → levnější úvěry částečně povzbudí soukromé investice I („crowding-in“).',
+          'Zapůjčitelné fondy: vyšší veřejné úspory posunou S doprava → r klesá, I roste.',
+        ],
+        matrixTitle: 'Dopady fiskální restrikce (−G) v uzavřené ekonomice:',
+        matrixRows: [
+          { id: 'y', variable: 'Rovnovážný produkt Y (IS–LM)', kind: 'direction', correct: 'down' },
+          { id: 'r', variable: 'Úroková sazba r', kind: 'direction', correct: 'down' },
+          { id: 'i', variable: 'Soukromé investice I (crowding-in)', kind: 'direction', correct: 'up' },
+        ],
+        summaryExplanation:
+          'Fiskální restrikce snižuje produkt Y a úrokovou sazbu r, což uvolňuje prostor pro vyšší soukromé investice I.',
+      },
+      {
+        number: 8,
+        points: 10,
+        topic: 'Mundell–Fleming — Protekcionismus (cla/kvóty) ve FLEXIBILNÍM kurzu!',
+        scenario:
+          'CHYTÁK OPROTI VARIANTĚ G! Malá otevřená ekonomika v režimu FLEXIBILNÍCH (plovoucích) kurzů zavede dovozní cla a kvóty.',
+        graphChecklist: [
+          'Cla nejprve omezí dovoz a posunou křivku IS* DOPRAVA.',
+          'Při svislé LM* však posun IS* doprava jen ZVÝŠÍ měnový kurz (APRECIACE měny!), což zdraží vývoz a zlevní dovoz zpět!',
+          'Výsledek: rovnovážný produkt Y i čistý export NX se ve flexibilním kurzu NEZMĚNÍ — protekcionismus jen zmenší objem obchodu!',
+        ],
+        matrixTitle: 'Dopady cel/kvót v režimu FLEXIBILNÍCH kurzů (M–F):',
+        matrixRows: [
+          { id: 'er', variable: 'Reálný měnový kurz (Mankiw: apreciace = růst)', kind: 'direction', correct: 'up' },
+          { id: 'nx', variable: 'Čistý export (NX)', kind: 'direction', correct: 'same' },
+          { id: 'y', variable: 'Rovnovážný důchod (produkt Y)', kind: 'direction', correct: 'same' },
+          { id: 'eff', variable: 'Je protekcionismus ve flexibilním kurzu účinný na růst Y?', kind: 'yesno', correct: 'no' },
+        ],
+        summaryExplanation:
+          'Zapamatuj si kontrast s Variantou G: ve FIXNÍM kurzu protekcionismus Y i NX zvyšuje; ve FLEXIBILNÍM kurzu jej plně zmaří apreciace měny!',
+      },
+    ],
+  },
+
+  // ===================== VARIANTA H (TRÉNINKOVÁ Z PŘEDNÁŠEK) =====================
+  {
+    id: 'H',
+    title: 'Varianta H (Nová)',
+    dateLabel: 'Tréninková · Predn. 1–5',
+    subtitle: 'Politický cyklus, Lidský kapitál, Pokles r* (ZF), Endogenní růst, Mon. restrikce (fixní)',
+    ynQuestions: [
+      {
+        number: 1,
+        points: 2,
+        statement:
+          'Teorie politického hospodářského cyklu (Michal Kalecki / škola veřejné volby) upozorňuje, že vlády mají tendenci stimulovat ekonomiku před volbami za účelem zisku hlasů.',
+        correct: 'ANO',
+        explanation:
+          '5. přednáška (slajd 85): Politický cyklus — předvolební expanze zvyšuje krátkodobě zaměstnanost, po volbách ale často následuje nutná restrikce kvůli inflaci a dluhu.',
+      },
+      {
+        number: 2,
+        points: 2,
+        statement:
+          'Kvantitativní uvolňování (QE) a negativní úrokové sazby patří mezi standardní nástroje fiskální politiky vlády.',
+        correct: 'NE',
+        explanation:
+          '4. přednáška (slajd 45): Jsou to NEKONVENČNÍ nástroje MONETÁRNÍ politiky centrální banky (spolu s devizovými intervencemi a kvalitativním uvolňováním).',
+      },
+    ],
+    mcQuestions: [
+      {
+        number: 3,
+        points: 3,
+        question: 'Kteří nositelé Nobelovy ceny rozpracovali teorii lidského kapitálu (investice do vzdělání → růst důchodů — 5. přednáška)?',
+        options: [
+          'Theodore W. Schultz a Gary Becker (Chicagská škola).',
+          'Thomas Mun a Richard Cantillon.',
+          'John Locke a David Hume.',
+          'Pouze John Maynard Keynes.',
+          'Žádná z výše uvedených odpovědí není správná.',
+        ],
+        correctIndex: 0,
+        explanation:
+          '5. přednáška (slajdy 87–91): T. W. Schultz (autor pojmu lidský kapitál) a Gary Becker ukázali, že investice do vzdělání a znalostí jsou klíčovým motorem růstu.',
+      },
+      {
+        number: 4,
+        points: 3,
+        question: 'Které 3 hlavní transmisní kanály monetární politiky rozlišuje 4. přednáška?',
+        options: [
+          'Daňový, transferový a celní kanál.',
+          'Kanál úrokových sazeb, kanál měnových kurzů a úvěrový kanál.',
+          'Frikční, strukturální a cyklický kanál.',
+          'Spotřební, populační a amortizační kanál.',
+          'Žádná z výše uvedených odpovědí není správná.',
+        ],
+        correctIndex: 1,
+        explanation:
+          '4. přednáška (slajd 46): Monetární politika působí na reálnou ekonomiku a ceny přes kanál úrokových sazeb, kanál měnových kurzů a úvěrový kanál.',
+      },
+    ],
+    analyticalTasks: [
+      {
+        number: 5,
+        points: 8,
+        topic: 'Trh zapůjčitelných fondů — Pokles světové úrokové míry (r*↓, Cvičení 1.6c)',
+        scenario:
+          'Malá otevřená ekonomika byla původně čistým vývozcem kapitálu (r₀* > r_D0). Světová úroková míra výrazně KLESNE (r₀* → r₁* pod domácí rovnováhu).',
+        graphChecklist: [
+          'Horizontální přímka r* se posune DOLŮ pod průsečík S a I.',
+          'Domácí úroková sazba klesá (r = r₁*), což silně stimuluje domácí investice I (I₁ > S).',
+          'Země se mění z čistého vývozce na čistého DOVOZCE kapitálu (S − I klesá) → apreciace měny → pokles čistého exportu NX.',
+        ],
+        matrixTitle: 'Dopady poklesu světové úrokové míry (r*↓):',
+        matrixRows: [
+          { id: 'rd', variable: 'Domácí úroková sazba (r = r*)', kind: 'direction', correct: 'down' },
+          { id: 'inv', variable: 'Domácí investice I', kind: 'direction', correct: 'up' },
+          { id: 'nco', variable: 'Čistý kapitálový odliv (S − I)', kind: 'direction', correct: 'down' },
+          { id: 'nx', variable: 'Čistý export (NX)', kind: 'direction', correct: 'down' },
+        ],
+        summaryExplanation:
+          'Pokles světové sazby zlevní kapitál, zvýší domácí investice I nad S, přiláká zahraniční kapitál (apreciace) a sníží čistý export NX.',
+      },
+      {
+        number: 6,
+        points: 10,
+        topic: 'Endogenní růst (Y = a·K) vs. Solowův model',
+        scenario:
+          'Země masivně investuje do výzkumu a lidského/znalostního kapitálu (K = K_F + K_N), takže vykazuje konstantní výnosy z kapitálu (Y = a·K, I = s·Y, s·a > d).',
+        graphChecklist: [
+          'Produkční funkce Y = a·K i investiční funkce I = s·a·K jsou LINEÁRNÍ přímky z počátku.',
+          'Pokud s·a > d, přímka investic leží trvale NAD přímkou opotřebení d·K → stálý stav NEEXISTUJE!',
+          'Zvýšení míry úspor s v endogenním modelu TRVALE ZVYŠUJE i dlouhodobé tempo růstu (na rozdíl od Solowova modelu!).',
+        ],
+        matrixTitle: 'Dopady zvýšení míry úspor (s↑) v modelu ENDOGENNÍHO růstu (AK):',
+        matrixRows: [
+          { id: 'g', variable: 'Dlouhodobé tempo růstu HDP (= s·a − d)', kind: 'direction', correct: 'up', note: 'Klíčový rozdíl oproti Solowovi: vyšší úspory zde trvale zrychlí tempo růstu!' },
+          { id: 'ss', variable: 'Existuje v modelu endogenního růstu stálý stav?', kind: 'yesno', correct: 'no' },
+          { id: 'd', variable: 'Míra opotřebení d', kind: 'direction', correct: 'same' },
+        ],
+        summaryExplanation:
+          'Díky pozitivním externalitám znalostního kapitálu neklesají mezní výnosy — vyšší míra úspor s trvale zvyšuje tempo růstu (s·a − d) a stálý stav neexistuje.',
+      },
+      {
+        number: 7,
+        points: 12,
+        topic: 'Uzavřená ekonomika — Monetární restrikce (−M) v krátkém období',
+        scenario:
+          'Centrální banka provede MONETÁRNÍ RESTRIKCI (−M, prodej dluhopisů / zvýšení PMR) v uzavřené ekonomice v krátkém období.',
+        graphChecklist: [
+          'Trh peněz: svislá Ms/P doleva → úroková sazba r roste.',
+          'IS–LM: LM doleva → r roste, investice I klesají → rovnovážný produkt Y klesá.',
+          'Keynesiánský kříž: pokles I posouvá AD dolů k nižšímu Y₁.',
+          'AS–AD (krátké období): AD doleva → Y klesá, cenová hladina P klesá.',
+        ],
+        matrixTitle: 'Dopady monetární restrikce (−M) v uzavřené ekonomice:',
+        matrixRows: [
+          { id: 'y', variable: 'Rovnovážný produkt Y', kind: 'direction', correct: 'down' },
+          { id: 'r', variable: 'Úroková sazba r', kind: 'direction', correct: 'up' },
+          { id: 'i', variable: 'Soukromé investice I', kind: 'direction', correct: 'down' },
+        ],
+        summaryExplanation:
+          'Monetární restrikce zdraží peníze (r↑), utlumí investice I↓ a sníží rovnovážný produkt Y↓ i inflační tlaky P↓.',
+      },
+      {
+        number: 8,
+        points: 10,
+        topic: 'Mundell–Fleming — Monetární restrikce (−M) v režimu FIXNÍCH kurzů',
+        scenario:
+          'Malá otevřená ekonomika v režimu FIXNÍCH kurzů. Centrální banka se pokusí provést MONETÁRNÍ RESTRIKCI (−M).',
+        graphChecklist: [
+          'LM* se nejprve posune DOLEVA → tlak na růst r > r* → příliv kapitálu a tlak na APRECIACI kurzu.',
+          'Aby CB udržela fixní kurz, musí nakupovat cizí měnu a emitovat zpět domácí měnu (+M) → LM* se vrací přesně zpět do výchozí polohy!',
+        ],
+        matrixTitle: 'Dopady pokusu o monetární restrikci v režimu FIXNÍCH kurzů:',
+        matrixRows: [
+          { id: 'er', variable: 'Reálný měnový kurz', kind: 'direction', correct: 'same' },
+          { id: 'nx', variable: 'Čistý export (NX)', kind: 'direction', correct: 'same' },
+          { id: 'y', variable: 'Rovnovážný důchod (produkt Y)', kind: 'direction', correct: 'same' },
+          { id: 'eff', variable: 'Je monetární restrikce ve fixním kurzu účinná?', kind: 'yesno', correct: 'no' },
+        ],
+        summaryExplanation:
+          'Při fixním kurzu a dokonalé mobilitě kapitálu nemůže CB provozovat nezávislou monetární politiku (ani expanzi, ani restrikci) — intervence vrátí LM* zpět.',
       },
     ],
   },
