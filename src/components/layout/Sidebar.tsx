@@ -210,7 +210,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
   const content = (
     <div className="flex flex-col h-full bg-white border-r border-slate-200">
       <div className="p-4 border-b border-slate-100 flex items-center justify-between lg:hidden">
-        <span className="font-bold text-slate-900">MakroSim · Makro 1 + 2</span>
+        <span className="font-bold text-slate-900">MakroSim — Makroekonómia 2</span>
         <button
           type="button"
           onClick={onClose}
