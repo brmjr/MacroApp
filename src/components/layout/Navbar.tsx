@@ -1,6 +1,7 @@
 import React from 'react'
 import { Menu, GraduationCap, Trophy, Sparkles, Moon, Sun, RotateCcw } from 'lucide-react'
 import { TrainerProgress } from '../../types'
+import { useLanguage } from '../../i18n/LanguageContext'
 
 interface NavbarProps {
   onOpenSidebar: () => void
@@ -19,6 +20,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   onToggleDarkMode,
   onResetProgress,
 }) => {
+  const { lang, setLang } = useLanguage()
   const challengesDone = progress.completedChallenges.length
   const totalChallenges = 8
   const quizPct =
@@ -75,6 +77,38 @@ export const Navbar: React.FC<NavbarProps> = ({
           <span className="hidden md:inline">Kvíz:</span>
           <span className="font-mono font-bold">{quizPct}%</span>
         </button>
+
+        {/* SK / CZ Language Switch */}
+        <div
+          className="inline-flex items-center p-0.5 rounded-xl bg-slate-100 border border-slate-200/80 text-[11px] font-extrabold"
+          role="group"
+          aria-label="Výber jazyka"
+        >
+          <button
+            type="button"
+            onClick={() => setLang('sk')}
+            className={`px-2 py-1 rounded-lg transition-colors ${
+              lang === 'sk'
+                ? 'bg-indigo-600 text-white shadow-xs'
+                : 'text-slate-600 hover:text-slate-900'
+            }`}
+            title="Slovenčina"
+          >
+            SK
+          </button>
+          <button
+            type="button"
+            onClick={() => setLang('cz')}
+            className={`px-2 py-1 rounded-lg transition-colors ${
+              lang === 'cz'
+                ? 'bg-indigo-600 text-white shadow-xs'
+                : 'text-slate-600 hover:text-slate-900'
+            }`}
+            title="Čeština"
+          >
+            CZ
+          </button>
+        </div>
 
         <button
           type="button"
