@@ -1,5 +1,7 @@
 # MakroSim v2 — Interaktívna Makroekonómia 1
 
+> **Online verzia (GitHub Pages):** https://brmjr.github.io/MacroApp/
+
 Interaktívna vzdelávacia webová aplikácia na pochopenie a precvičovanie základných makroekonomických modelov. Pokrýva všetkých **8 povinných skúškových okruhov** z predmetu **Makroekonómia 1** prostredníctvom živých SVG grafov, posuvníkov, scenárov a skúškového trenažéra.
 
 ---
