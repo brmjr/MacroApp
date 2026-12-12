@@ -76,6 +76,10 @@ export const InflationLaborModule: React.FC = () => {
   // Part 1: Labor Market
   const [minWage, setMinWage] = useState<number>(64)
   const [demandShift, setDemandShift] = useState<number>(0)
+  // Natural unemployment rate formula u* = s / (s + f) (Exam question #1!)
+  const [jobLossS, setJobLossS] = useState<number>(2.0) // míra ztráty práce s (%)
+  const [jobFindF, setJobFindF] = useState<number>(30.0) // míra nalezení práce f (%)
+  const naturalRateCalc = jobLossS + jobFindF > 0 ? (jobLossS / (jobLossS + jobFindF)) * 100 : 0
 
   const labor = useMemo(() => computeLaborMarket(minWage, demandShift), [minWage, demandShift])
   const laborMap = createCoordMapper(LABOR_BOUNDS)
@@ -422,6 +426,47 @@ export const InflationLaborModule: React.FC = () => {
                   hint="V recesii klesá dopyt firiem po práci → D_L sa posúva doľava."
                   onChange={setDemandShift}
                 />
+              </div>
+
+              {/* Natural Rate u* = s / (s + f) Calculator (Exam #1!) */}
+              <div className="bg-white rounded-2xl border border-indigo-200 shadow-sm p-5 space-y-3.5">
+                <div className="flex items-center justify-between gap-2">
+                  <div>
+                    <h4 className="text-sm font-extrabold text-indigo-950">
+                      Výpočet prirodzenej miery nezamestnanosti (Skúška #1)
+                    </h4>
+                    <p className="text-xs text-slate-500 font-mono">u* = s / (s + f)</p>
+                  </div>
+                  <span className="text-lg font-extrabold font-mono px-2.5 py-1 rounded-xl bg-indigo-600 text-white">
+                    {formatSk(naturalRateCalc, 2)} %
+                  </span>
+                </div>
+                <SliderControl
+                  label="Miera straty práce"
+                  symbol="s"
+                  value={jobLossS}
+                  min={0.5}
+                  max={10}
+                  step={0.5}
+                  unit=" %"
+                  accentColor="rose"
+                  onChange={setJobLossS}
+                />
+                <SliderControl
+                  label="Miera nájdenia práce"
+                  symbol="f"
+                  value={jobFindF}
+                  min={5}
+                  max={60}
+                  step={1}
+                  unit=" %"
+                  accentColor="emerald"
+                  onChange={setJobFindF}
+                />
+                <p className="text-xs text-slate-600 font-mono bg-slate-50 p-2.5 rounded-lg border border-slate-200">
+                  u* = {formatSk(jobLossS, 1)} / ({formatSk(jobLossS, 1)} + {formatSk(jobFindF, 1)}) ={' '}
+                  <strong>{formatSk(naturalRateCalc, 2)} %</strong>
+                </p>
               </div>
 
               <ExplainerBox title="Prirodzená miera nezamestnanosti (u*)" variant="tip" badge="Skúška">
@@ -846,11 +891,14 @@ export const InflationLaborModule: React.FC = () => {
                 />
               </div>
 
-              <ExplainerBox title="Krátke vs. Dlhé obdobie" variant="info">
+              <ExplainerBox title="Krátke vs. Dlhé obdobie & Racionálne očakávania" variant="info">
                 <p>
                   V <strong>krátkom období</strong> existuje nepriamy vzťah (trade-off) medzi infláciou a nezamestnanosťou (SRPC klesá).
-                  V <strong>dlhom období</strong> sa inflačné očakávania prispôsobia, SRPC sa posunie nahor a nezamestnanosť sa vráti na prirodzenú mieru{' '}
-                  <strong>u*</strong> (vertikálna LRPC) — za cenu trvalo vyššej inflácie.
+                  V <strong>dlhom období</strong> sa inflačné očakávania prispôsobia a nezamestnanosť sa vracia na prirodzenú mieru{' '}
+                  <strong>u*</strong> (vertikálna LRPC).
+                </p>
+                <p className="text-xs pt-1">
+                  <strong>Škola racionálnych očakávaní (5. prednáška):</strong> rozlišuje <em>jevovú</em> (klesajúcu) a <em>pravdivú / stavovú</em> (vertikálnu) Phillipsovu krivku — ak subjekty nepodliehajú peňažnej ilúzii, dopytová stimulácia je neúčinná už v krátkom období!
                 </p>
               </ExplainerBox>
             </div>

@@ -9,8 +9,14 @@ import {
   Lightbulb,
   ArrowRight,
   Sparkles,
+  FileCheck2,
+  ClipboardList,
+  Calculator,
 } from 'lucide-react'
 import { EXAM_QUESTIONS } from '../../data/examQuestions'
+import { Makro2MockExam } from './Makro2MockExam'
+import { Makro1ProverkaTest } from './Makro1ProverkaTest'
+import { CalculationDrill } from './CalculationDrill'
 import { BaseSvgChart } from '../../components/charts/BaseSvgChart'
 import {
   DEFAULT_CHART_BOUNDS,
@@ -25,7 +31,7 @@ import { computeIsLm, ISLM_BOUNDS } from '../IsLmModule/IsLmModule'
 import { computeLaborMarket } from '../InflationLaborModule/InflationLaborModule'
 import { getCyclePoint } from '../BusinessCycleModule/BusinessCycleModule'
 
-type TrainerMode = 'challenges' | 'quiz'
+type TrainerMode = 'mock-exam' | 'proverka-m1' | 'calc-drill' | 'challenges' | 'quiz'
 
 interface ChallengeDef {
   id: string
@@ -144,17 +150,29 @@ const CYCLE_MINI_BOUNDS: ChartBounds = {
 interface ExamTrainerModuleProps {
   completedChallenges: string[]
   bestQuizScore: number
+  bestMakro1Score: number
+  bestMakro2Score: number
+  solvedCalcCount: number
   onCompleteChallenge: (id: string) => void
   onSaveQuizScore: (score: number, total: number) => void
+  onSaveMakro1Score: (score: number) => void
+  onSaveMakro2Score: (score: number) => void
+  onSolvedCalc: () => void
 }
 
 export const ExamTrainerModule: React.FC<ExamTrainerModuleProps> = ({
   completedChallenges,
   bestQuizScore,
+  bestMakro1Score,
+  bestMakro2Score,
+  solvedCalcCount,
   onCompleteChallenge,
   onSaveQuizScore,
+  onSaveMakro1Score,
+  onSaveMakro2Score,
+  onSolvedCalc,
 }) => {
-  const [mode, setMode] = useState<TrainerMode>('challenges')
+  const [mode, setMode] = useState<TrainerMode>('mock-exam')
   const [activeChallengeId, setActiveChallengeId] = useState<string>(CHALLENGES[0].id)
   const [showHint, setShowHint] = useState(false)
   const [feedback, setFeedback] = useState<{ ok: boolean; msg: string } | null>(null)
@@ -380,14 +398,14 @@ export const ExamTrainerModule: React.FC<ExamTrainerModuleProps> = ({
         <div>
           <div className="flex items-center gap-2">
             <span className="text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-amber-100 text-amber-800">
-              Všetkých 8 okruhov · v2
+              Makro 1 + Makro 2 · Interaktívne testy
             </span>
             <h1 className="text-2xl font-extrabold text-slate-900 tracking-tight">
-              Rozšírený skúškový trenažér
+              Testy & Skúškový trenažér
             </h1>
           </div>
           <p className="text-sm text-slate-600 mt-1">
-            Precvič si 8 interaktívnych grafických výziev a otestuj sa v 20 rýchlovkách zameraných na najčastejšie skúškové chytáky.
+            Ukážková skúška z Makro 2 na body (30 b.), vstupná Prověrka z Makro 1 (20 otázok), nekonečný výpočtový trenažér, 8 grafických výziev a 32 rýchloviek.
           </p>
         </div>
 
@@ -401,32 +419,83 @@ export const ExamTrainerModule: React.FC<ExamTrainerModuleProps> = ({
       </div>
 
       {/* Mode Switcher */}
-      <div className="flex flex-wrap gap-2 p-1.5 bg-slate-200/70 rounded-2xl w-fit">
+      <div className="flex flex-wrap gap-1.5 p-1.5 bg-slate-200/70 rounded-2xl">
+        <button
+          type="button"
+          onClick={() => setMode('mock-exam')}
+          className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold transition-all ${
+            mode === 'mock-exam'
+              ? 'bg-white text-indigo-700 shadow-xs'
+              : 'text-slate-600 hover:text-slate-900'
+          }`}
+        >
+          <FileCheck2 className="w-4 h-4" />
+          Ukážková skúška Makro 2 (30 b.)
+        </button>
+        <button
+          type="button"
+          onClick={() => setMode('proverka-m1')}
+          className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold transition-all ${
+            mode === 'proverka-m1'
+              ? 'bg-white text-indigo-700 shadow-xs'
+              : 'text-slate-600 hover:text-slate-900'
+          }`}
+        >
+          <ClipboardList className="w-4 h-4" />
+          Prověrka Makro 1 (20 otázok)
+        </button>
+        <button
+          type="button"
+          onClick={() => setMode('calc-drill')}
+          className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold transition-all ${
+            mode === 'calc-drill'
+              ? 'bg-white text-indigo-700 shadow-xs'
+              : 'text-slate-600 hover:text-slate-900'
+          }`}
+        >
+          <Calculator className="w-4 h-4" />
+          Výpočtový trenažér ({solvedCalcCount})
+        </button>
         <button
           type="button"
           onClick={() => setMode('challenges')}
-          className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all ${
+          className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold transition-all ${
             mode === 'challenges'
               ? 'bg-white text-indigo-700 shadow-xs'
               : 'text-slate-600 hover:text-slate-900'
           }`}
         >
           <Target className="w-4 h-4" />
-          Režim 1: Grafické výzvy ({completedChallenges.length}/8)
+          Grafické výzvy ({completedChallenges.length}/8)
         </button>
         <button
           type="button"
           onClick={() => setMode('quiz')}
-          className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all ${
+          className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold transition-all ${
             mode === 'quiz'
               ? 'bg-white text-indigo-700 shadow-xs'
               : 'text-slate-600 hover:text-slate-900'
           }`}
         >
           <Zap className="w-4 h-4" />
-          Režim 2: Rýchlovky – Skúškové chytáky (20 otázok)
+          Rýchlovky ({EXAM_QUESTIONS.length} chytákov)
         </button>
       </div>
+
+      {/* NEW: MAKRO 2 MOCK EXAM */}
+      {mode === 'mock-exam' && (
+        <Makro2MockExam bestScore={bestMakro2Score} onSaveScore={onSaveMakro2Score} />
+      )}
+
+      {/* NEW: MAKRO 1 PROVERKA */}
+      {mode === 'proverka-m1' && (
+        <Makro1ProverkaTest bestScore={bestMakro1Score} onSaveScore={onSaveMakro1Score} />
+      )}
+
+      {/* NEW: INFINITE CALCULATION DRILLS */}
+      {mode === 'calc-drill' && (
+        <CalculationDrill solvedTotal={solvedCalcCount} onSolved={onSolvedCalc} />
+      )}
 
       {/* MODE 1: INTERACTIVE CHALLENGES */}
       {mode === 'challenges' && (

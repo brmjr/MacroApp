@@ -100,7 +100,59 @@ export function computeIsLm(s: IsLmState) {
 
 export const IsLmModule: React.FC = () => {
   const [state, setState] = useState<IsLmState>(INITIAL_ISLM)
-  const model = useMemo(() => computeIsLm(state), [state])
+  const [economyMode, setEconomyMode] = useState<'closed' | 'open-float' | 'open-fixed'>('closed')
+  const [showDiseq, setShowDiseq] = useState<boolean>(false)
+
+  const baseModel = useMemo(() => computeIsLm(state), [state])
+  const model = useMemo(() => {
+    if (economyMode === 'closed') return baseModel
+
+    // Small open economy with perfect capital mobility (r = r_W = 5.0%):
+    // - Floating rate: fiscal policy (+IS) triggers r > r_W -> capital inflow -> appreciation -> NX falls -> IS shifts BACK to original Y (fiscal ineffective); monetary policy (+LM) triggers r < r_W -> capital outflow -> depreciation -> NX rises -> IS shifts RIGHT to intersect LM at r = r_W (monetary super effective!).
+    // - Fixed rate: fiscal policy (+IS) triggers r > r_W -> CB must buy FX / expand M -> LM shifts RIGHT to intersect IS at r = r_W (fiscal super effective!); monetary policy (+LM) triggers r < r_W -> CB must sell FX / contract M -> LM returns to original (monetary ineffective!).
+    const rW = 5.0
+    if (economyMode === 'open-float') {
+      const yFinal = 100 + baseModel.lmShiftY // At r = 5, LM1 gives Y = 100 + lmShiftY
+      const effectiveIsShift = baseModel.lmShiftY
+      return {
+        ...baseModel,
+        isIntercept1: 10 + 0.05 * effectiveIsShift,
+        y1: yFinal,
+        r1: rW,
+        deltaY: yFinal - 100,
+        deltaR: 0,
+        hasCrowdingOut: false,
+        crowdingOutAmount: 0,
+        fxPressure:
+          baseModel.deltaR > 0.1
+            ? 'Apreciácia meny (vytlačila NX!)'
+            : baseModel.deltaR < -0.1
+            ? 'Depreciácia meny (podporila NX!)'
+            : 'Kurz stabilný (r = r_W)',
+      }
+    }
+
+    // open-fixed: CB accommodates LM so r stays at r_W = 5.0
+    const yFinal = 100 + baseModel.isShiftY
+    const effectiveLmShift = baseModel.isShiftY
+    return {
+      ...baseModel,
+      lmIntercept1: -0.05 * effectiveLmShift,
+      y1: yFinal,
+      r1: rW,
+      deltaY: yFinal - 100,
+      deltaR: 0,
+      hasCrowdingOut: false,
+      crowdingOutAmount: 0,
+      fxPressure:
+        baseModel.isShiftY > 2
+          ? 'Intervencia ČNB: nákup devíz (+M) na udržanie kurzu'
+          : baseModel.isShiftY < -2
+          ? 'Intervencia ČNB: predaj devíz (−M) na udržanie kurzu'
+          : 'Fixný kurz bez zásahu (r = r_W)',
+    }
+  }, [baseModel, economyMode])
+
   const bounds = ISLM_BOUNDS
   const { toX, toY, clampX, clampY } = createCoordMapper(bounds)
 
@@ -114,6 +166,28 @@ export const IsLmModule: React.FC = () => {
   const isCoordinatedMix = model.isShiftY > 5 && model.lmShiftY > 5 && Math.abs(model.deltaR) <= 0.4
 
   const explanation = useMemo(() => {
+    if (economyMode === 'open-float') {
+      if (!isShifted && !lmShifted) {
+        return 'Malá otvorená ekonomika s plávajúcim kurzom a dokonalou mobilitou kapitálu (BP: r = r_W = 5 %). Vyskúšaj reštriktívnu monetárnu politiku (−M, Skúška #16) alebo fiškálnu expanziu (+G)!'
+      }
+      if (lmShifted && !isShifted) {
+        return model.lmShiftY < 0
+          ? 'SKÚŠKA #16 (Reštriktívna monetárna politika v otvorenej ek.): Pokles M (napr. predaj dlhopisov, zvýšenie repo sadzby alebo PMR) posúva LM doľava → tlak na rast r > r_W → prílev zahraničného kapitálu → APRECIÁCIA domácej meny → pokles čistého vývozu NX → posun krivky IS doľava! Výsledkom je výrazný pokles produktu Y pri návrate r = r_W.'
+          : 'Expanzívna monetárna politika (+M) v plávajúcom kurze je VYSOKO ÚČINNÁ: pokles r < r_W vyvolá odliv kapitálu → DEPRECIÁCIU meny → rast čistého exportu NX → krivka IS sa posunie doprava a produkt Y silne vzrastie!'
+      }
+      return 'V plávajúcom kurze je čistá fiškálna expanzia (+G) NEÚČINNÁ: posun IS doprava tlačí r > r_W → prílev kapitálu → apreciácia meny → pokles NX posunie IS späť na pôvodný produkt (úplné vytlačenie čistého exportu)!'
+    }
+
+    if (economyMode === 'open-fixed') {
+      if (!isShifted && !lmShifted) {
+        return 'Malá otvorená ekonomika s FIXNÝM kurzom (BP: r = r_W = 5 %). Centrálna banka musí prispôsobovať peňažnú zásobu M, aby udržala pevný kurz!'
+      }
+      if (isShifted) {
+        return 'Vo FIXNOM kurze je fiškálna politika VYSOKO ÚČINNÁ: posun IS doprava vytvorí tlak na r > r_W a apreciáciu meny → centrálna banka musí nakupovať devízy a zvyšovať M → LM sa posunie doprava a zosilní rast produktu bez vytláčania!'
+      }
+      return 'Vo FIXNOM kurze je samostatná monetárna politika NEÚČINNÁ: ak CB zmení M, tlak na zmenu kurzu ju prinúti intervenovať opačne a vrátiť LM do pôvodnej polohy!'
+    }
+
     if (!isShifted && !lmShifted) {
       return 'Trh statkov (IS) a trh peňazí (LM) sú v počiatočnej rovnováhe E₀ (Y = 100, r = 5,0 %). Vyskúšaj fiškálnu expanziu (+G) a sleduj vznik efektu vytláčania (crowding-out), alebo ho eliminuj koordinovanou monetárnou expanziou (+M).'
     }
@@ -144,7 +218,7 @@ export const IsLmModule: React.FC = () => {
       )
     }
     return lines.join(' ')
-  }, [isShifted, lmShifted, model, isCoordinatedMix])
+  }, [economyMode, isShifted, lmShifted, model, isCoordinatedMix])
 
   const y1C = clampX(model.y1)
   const r1C = clampY(model.r1)
@@ -177,15 +251,61 @@ export const IsLmModule: React.FC = () => {
         </button>
       </div>
 
+      {/* Economy Mode & Quick Scenarios */}
+      <div className="flex flex-wrap items-center justify-between gap-3 bg-white rounded-2xl border border-slate-200 p-3 shadow-xs">
+        <div className="flex flex-wrap gap-1.5">
+          {(
+            [
+              { id: 'closed', label: 'Uzavretá ekonomika (IS–LM)' },
+              { id: 'open-float', label: 'Otvorená · Plávajúci kurz (IS–LM–BP)' },
+              { id: 'open-fixed', label: 'Otvorená · Fixný kurz (IS–LM–BP)' },
+            ] as const
+          ).map((m) => (
+            <button
+              key={m.id}
+              type="button"
+              onClick={() => setEconomyMode(m.id)}
+              className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-colors ${
+                economyMode === m.id
+                  ? 'bg-indigo-600 text-white shadow-xs'
+                  : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+              }`}
+            >
+              {m.label}
+            </button>
+          ))}
+        </div>
+
+        <label className="inline-flex items-center gap-2 text-xs font-semibold text-slate-600 cursor-pointer px-2">
+          <input
+            type="checkbox"
+            checked={showDiseq}
+            onChange={(e) => setShowDiseq(e.target.checked)}
+            className="rounded border-slate-300 text-indigo-600 focus:ring-indigo-500"
+          />
+          Zobraziť 6 bodov nerovnováhy A–F (Cv. 5.3)
+        </label>
+      </div>
+
       {/* Quick Scenarios */}
       <div className="flex flex-wrap gap-2">
+        <button
+          type="button"
+          onClick={() => {
+            setEconomyMode('open-float')
+            setState({ g: 0, t: 0, m: -30, p: 0 })
+          }}
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold bg-violet-50 text-violet-800 border border-violet-200 hover:bg-violet-100 transition-colors"
+        >
+          Skúška #16: Reštriktívna monetárna v otvorenej ek.
+        </button>
         <button
           type="button"
           onClick={() => setState({ g: 34, t: 0, m: 0, p: 0 })}
           className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100 transition-colors"
         >
           <Landmark className="w-3.5 h-3.5" />
-          Fiškálna expanzia (efekt vytláčania)
+          Fiškálna expanzia (+G)
         </button>
         <button
           type="button"
@@ -364,6 +484,50 @@ export const IsLmModule: React.FC = () => {
                   LM{lmShifted ? '₁' : '₀'}
                 </text>
               </>
+            )}
+
+            {/* BP = r_W horizontal line in open economy */}
+            {economyMode !== 'closed' && (
+              <>
+                <line
+                  x1={bounds.padLeft}
+                  y1={toY(5)}
+                  x2={bounds.width - bounds.padRight}
+                  y2={toY(5)}
+                  stroke="#7c3aed"
+                  strokeWidth="2.5"
+                  strokeDasharray="7 5"
+                />
+                <text
+                  x={bounds.width - bounds.padRight - 6}
+                  y={toY(5) - 7}
+                  textAnchor="end"
+                  className="fill-violet-700 text-[11px] font-bold"
+                >
+                  BP (r = r_W = 5%)
+                </text>
+              </>
+            )}
+
+            {/* 6 Disequilibrium Points A-F (Exercise 5, Task 3) */}
+            {showDiseq && (
+              <g>
+                {[
+                  { id: 'A', x: 145, y: 7.25, label: 'A (LM ok, S_Y>D_Y)' },
+                  { id: 'B', x: 65, y: 3.25, label: 'B (LM ok, D_Y>S_Y)' },
+                  { id: 'C', x: 115, y: 8.5, label: 'C (S_Y>D_Y, S_M>D_M)' },
+                  { id: 'D', x: 60, y: 7.0, label: 'D (IS ok, S_M>D_M)' },
+                  { id: 'E', x: 115, y: 2.2, label: 'E (D_Y>S_Y, D_M>S_M)' },
+                  { id: 'F', x: 55, y: 5.5, label: 'F (S_M>D_M, D_Y>S_Y)' },
+                ].map((pt) => (
+                  <g key={pt.id}>
+                    <circle cx={toX(pt.x)} cy={toY(pt.y)} r="4.5" fill="#e11d48" stroke="#fff" strokeWidth="1.5" />
+                    <text x={toX(pt.x) + 6} y={toY(pt.y) + 3} className="fill-rose-800 text-[9.5px] font-bold">
+                      {pt.id}
+                    </text>
+                  </g>
+                ))}
+              </g>
             )}
 
             {/* E0 Ghost Point */}

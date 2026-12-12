@@ -297,4 +297,181 @@ export const EXAM_QUESTIONS: ExamQuestion[] = [
     explanation:
       'Záväzná minimálna mzda (W_min > W_E) zvyšuje počet ľudí ochotných pracovať (S_L), ale znižuje počet miest, ktoré sú firmy ochotné zaplatiť (D_L). Rozdiel S_L − D_L tvorí nedobrovoľnú nezamestnanosť.',
   },
+  // --- Makroekonomie 2 (Prednášky 1–5) ---
+  {
+    id: 'q21',
+    topic: 'Zapožičateľné fondy',
+    question:
+      'Ak je domáca rovnovážna úroková miera r_D VYŠŠIA než svetová úroková miera r_W (r_D > r_W), otvorená ekonomika sa stáva:',
+    options: [
+      'Čistým vývozcom kapitálu (odliv kapitálu a depreciácia meny).',
+      'Čistým dovozcom kapitálu (prílev zahraničného kapitálu a apreciácia meny).',
+      'Uzavretou ekonomikou bez zahraničného obchodu.',
+      'Ekonomikou v stálom stave.',
+    ],
+    correctIndex: 1,
+    explanation:
+      'Vyšší domáci úrok láka zahraničný kapitál → domáce investície I prevyšujú úspory S → štát sa stáva čistým dovozcom kapitálu, čo tlačí na apreciáciu domácej meny.',
+  },
+  {
+    id: 'q22',
+    topic: 'Zapožičateľné fondy',
+    question:
+      'Ako sa na trhu zapožičateľných fondov prejaví deficit štátneho rozpočtu (G > T)?',
+    options: [
+      'Zvýšia sa verejné úspory → krivka národných úspor S sa posunie doprava.',
+      'Verejné úspory sú záporné → krivka národných úspor S sa posunie doľava a domáca úroková miera r_D rastie.',
+      'Krivka investícií I sa posunie doľava a úroková miera klesne.',
+      'Deficit nemá na národné úspory žiadny vplyv.',
+    ],
+    correctIndex: 1,
+    explanation:
+      'Národné úspory = súkromné úspory + verejné úspory (T − G). Deficit rozpočtu znamená záporné verejné úspory → pokles S (posun vľavo) → rast domácej úrokovej miery r_D.',
+  },
+  {
+    id: 'q23',
+    topic: 'Platební bilance',
+    question:
+      'Kam sa v platební bilanci účtujú dividendy z investícií a mzdy (náhrady zamestnancom) plynúce zo/do zahraničia?',
+    options: [
+      'Na finančný účet (portfoliové investice).',
+      'Na běžný účet do bilance prvotních (primárních) důchodů.',
+      'Na běžný účet do bilance druhotních (sekundárních) důchodů.',
+      'Na kapitálový účet.',
+    ],
+    correctIndex: 1,
+    explanation:
+      'Výnosy z výrobných faktorov práca a kapitál (mzdy, dividendy, úroky) patria do bilance prvotních důchodů na běžném účtu. Běžné transfery patria do druhotních důchodů.',
+    isTrap: true,
+  },
+  {
+    id: 'q24',
+    topic: 'Platební bilance',
+    question:
+      'Aký minimálny podiel na hlasovacích právach firmy rozlišuje Přímou zahraniční investici (PZI) od portfoliové investice?',
+    options: ['1 %', '5 %', '10 %', '50 %'],
+    correctIndex: 2,
+    explanation:
+      'Podľa metodiky ČNB (2. prednáška) ide o PZI (přímou zahraniční investici) od 10 % podielu na hlasovacích právach; nižší podiel je portfoliová investice.',
+  },
+  {
+    id: 'q25',
+    topic: 'Reálny kurz & PPP',
+    question:
+      'Cenová hladina v ČR je 25× vyššia než v eurozóne a nominálny kurz je E = 26,8 CZK/EUR. Aký je reálny kurz ER = E·(P_f/P_d) a ako je na tom CZK podľa PPP?',
+    options: [
+      'ER = 1,072 → koruna je podľa PPP podhodnotená (lacná).',
+      'ER = 1,072 → koruna je podľa PPP nadhodnotená.',
+      'ER = 0,933 → koruna je nadhodnotená.',
+      'ER = 1,000 → koruna je presne v parite kúpnej sily.',
+    ],
+    correctIndex: 0,
+    explanation:
+      'ER = 26,8 / 25 = 1,072 > 1. V konvencii z prednášky znamená ER > 1 podhodnotenú domácu menu (kurz PPP by bol 25,00 CZK/EUR).',
+  },
+  {
+    id: 'q26',
+    topic: 'Reálny kurz & PPP',
+    question:
+      'Marshall-Lernerova podmienka pre zlepšenie čistého exportu po depreciácii meny znie:',
+    options: [
+      'ε_X + ε_M < 1',
+      'ε_X + ε_M = 1',
+      'ε_X + ε_M > 1',
+      'ε_X − ε_M = 0',
+    ],
+    correctIndex: 2,
+    explanation:
+      'Súčet cenových elasticít vývozu a dovozu musí byť OSTRE VÄČŠÍ než 1 (ε_X + ε_M > 1). Pri rovnosti = 1 sa čistý vývoz nezmení!',
+    isTrap: true,
+  },
+  {
+    id: 'q27',
+    topic: 'Trh peňazí & Transmisia',
+    question:
+      'Čo presne vyjadruje pojem „peněžní zůstatky“ v modeli trhu peňazí?',
+    options: [
+      'Iba papierové bankovky a mince (obeživo Cr).',
+      'Peněžní agregát M1 = oběživo + vklady na běžných účtech.',
+      'Zlato a devizové rezervy centrálnej banky.',
+      'Štátne dlhopisy držané domácnosťami.',
+    ],
+    correctIndex: 1,
+    explanation:
+      'Skúškový chyták #14! Peněžní zůstatky = agregát M1 (oběživo + okamžite likvidné vklady na běžných účtech), nie iba bankovky a mince.',
+    isTrap: true,
+  },
+  {
+    id: 'q28',
+    topic: 'Trh peňazí & Transmisia',
+    question:
+      'V 2. fáze transmisného mechanizmu po expanzii (+M) ľudia nakupujú dlhopisy, čím rastie ich trhová cena P_B. Čo sa stane s úrokovou mierou (výnosom r_E = R_E / P_B)?',
+    options: [
+      'Úroková miera rastie spolu s cenou dlhopisov.',
+      'Úroková miera klesá (cena a výnos dlhopisu sa pohybujú opačne).',
+      'Úroková miera sa nemení.',
+      'Dlhopisy prestanú byť obchodovateľné.',
+    ],
+    correctIndex: 1,
+    explanation:
+      'Kľúčový vzťah z 3. prednášky: r_E = R_E / P_B. Vyššia nákupná cena dlhopisu P_B pri pevnom výnose R_E znižuje efektívnu úrokovú mieru.',
+  },
+  {
+    id: 'q29',
+    topic: 'IS–LM (otvorená)',
+    question:
+      'V malej otvorenej ekonomike s PLÁVAJÚCIM kurzom a dokonalou mobilitou kapitálu (IS–LM–BP) je najúčinnejšia:',
+    options: [
+      'Fiškálna politika (monetárna je neúčinná).',
+      'Monetárna politika (pôsobí cez zmenu kurzu a NX; fiškálna je vytlačená apreciáciou).',
+      'Obe politiky sú úplne neúčinné.',
+      'Iba zavedenie dovozných ciel.',
+    ],
+    correctIndex: 1,
+    explanation:
+      'Mundell–Fleming (4. prednáška): v plávajúcom kurze je vysoko účinná monetárna politika (cez depreciáciu a NX), zatiaľ čo fiškálnu vytlačí apreciácia. Vo fixnom kurze je to presne naopak!',
+    isTrap: true,
+  },
+  {
+    id: 'q30',
+    topic: 'Modely rastu',
+    question:
+      'Čo platí pre stály stav (steady state) v modeli ENDOGÉNNEHO rastu (Y = a·K, prevaha znalostného kapitálu)?',
+    options: [
+      'Nastáva presne pri k* = 9.',
+      'Stály stav neexistuje — ekonomika môže rásť trvalo vďaka pozitívnym externalitám znalostí.',
+      'Klesajúce výnosy zastavia rast hneď po prvom roku.',
+      'Závisí iba od miery rastu populácie n.',
+    ],
+    correctIndex: 1,
+    explanation:
+      'Znalostný kapitál má pozitívne externality a nevykazuje klesajúce výnosy → produkčná aj investičná funkcia sú lineárne, nepretnú priamku opotrebovania a stály stav neexistuje.',
+  },
+  {
+    id: 'q31',
+    topic: 'Nezamestnanosť',
+    question:
+      'Ak miera straty práce s = 2 % a miera nájdenia práce f = 30 %, aká je prirodzená miera nezamestnanosti u*?',
+    options: ['2,0 %', '6,25 %', '6,67 %', '15,0 %'],
+    correctIndex: 1,
+    explanation:
+      'u* = s / (s + f) = 2 / (2 + 30) = 2 / 32 = 0,0625 = 6,25 %. Pozor — v menovateli je (s + f), nie iba f!',
+    isTrap: true,
+  },
+  {
+    id: 'q32',
+    topic: 'Trh peňazí & Transmisia',
+    question:
+      'Ako sa zmení peňažný multiplikátor mm = (cr + 1) / (cr + rr), ak centrálna banka ZVÝŠI povinnú mieru rezerv (PMR = rr)?',
+    options: [
+      'Multiplikátor vzrastie.',
+      'Multiplikátor klesne (banky môžu požičať menšiu časť vkladov).',
+      'Multiplikátor zostane rovnaký.',
+      'Multiplikátor sa stane záporným.',
+    ],
+    correctIndex: 1,
+    explanation:
+      'Vyššie rr zväčšuje menovateľ zlomku (cr + 1)/(cr + rr) → multiplikátor mm klesá (reštriktívny monetárny nástroj).',
+  },
 ]
+

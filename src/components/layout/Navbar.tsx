@@ -41,12 +41,12 @@ export const Navbar: React.FC<NavbarProps> = ({
               <span className="font-extrabold text-slate-900 tracking-tight text-base truncate">
                 MakroSim
               </span>
-              <span className="text-[11px] font-bold px-1.5 py-0.5 rounded-md bg-indigo-100 text-indigo-700">
-                v2
+              <span className="text-[11px] font-bold px-1.5 py-0.5 rounded-md bg-violet-100 text-violet-700">
+                Makro 1 + 2
               </span>
             </div>
             <p className="text-xs text-slate-500 hidden sm:block truncate">
-              Interaktívny simulátor pre Makroekonómiu 1 (8 skúškových okruhov)
+              Interaktívny trenažér podľa prednášok, cvičení a ukážkových skúšok
             </p>
           </div>
         </div>

@@ -16,7 +16,11 @@ Interaktívna vzdelávacia webová aplikácia na pochopenie a precvičovanie zá
 | **Inflácia & Trh práce** | 5. Inflácia<br>6. Nezamestnanosť | SVG graf trhu práce ($D_L, S_L$) s posuvníkom **minimálnej mzdy** ($W_{min}$) a zvýraznením nedobrovoľnej nezamestnanosti; vážený spotrebný kôš **CPI** + porovnanie *inflácia vs. dezinflácia vs. deflácia*; **Phillipsova krivka** (`SRPC` + vertikálna `LRPC`). |
 | **Hospodársky cyklus** | 7. Hospodársky cyklus | Animovaná krivka HDP okolo trendu potenciálneho produktu $Y^*$ v 4 fázach (**Expanzia → Vrchol → Recesia → Dno**), technická definícia recesie a odporúčaná proticyklická stabilizačná politika. |
 | **Výmenné kurzy** | 8. Výmenné kurzy | Simulátor `CZK / EUR` s prepínačom režimu **Plávajúci** (*apreciace / depreciace*) vs. **Fixný** (*revalvace / devalvace*), devízový trh (`D_EUR`, `S_EUR`), živé prepočty pre exportéra a importéra/dovolenkára a zásahy ČNB (`+r / −r`). |
-| **Skúškový trenažér** | Všetkých 8 okruhov | **8 interaktívnych grafických výziev** s automatickým vyhodnotením + **20 rýchloviek** na najčastejšie skúškové chytáky. Progres sa automaticky ukladá do `localStorage`. |
+| **Skúškový trenažér** | Všetky okruhy (Makro 1 + 2) | **Ukážková skúška Makro 2** (30 b. s časovačom a hodnotením), **Prověrka Makro 1** (20 otázok a–e), **nekonečný výpočtový trenažér** (7 vzorcov z cvičení), **8 grafických výziev** a **32 rýchloviek**. |
+| **Zapožičateľné fondy & PPP** | Makro 2 · Prednáška 1 & 2 | Trh zapožičateľných fondov (uzavretá/otvorená ek.), deficit rozpočtu, svetová sadzba $r_W + \psi$, prepojenie na $NX(ER)$, reálny kurz $ER = E \cdot P_f/P_d$, PPP a **Marshall-Lernerova podmienka**. |
+| **Platební bilance** | Makro 2 · Prednáška 2 | Simulátor účtov PB (BU, KU, FU, Čisté chyby a opomenutí) s dátami ČR 2024, interaktívne cvičenie 2.10 (6 prípadov sald a kurzu) a triedička transakcií. |
+| **Peniaze & Transmisia** | Makro 2 · Prednáška 3 | Krokovateľné **4 fázy transmisného mechanizmu** (3 prepojené SVG grafy: Trh peňazí, Dlhopisy, AS–AD + neutralita peňazí), peňažný multiplikátor $mm = \frac{cr+1}{cr+rr}$, fiškálne multiplikátory a algebraický konštruktor IS–LM. |
+| **Modely rastu (Solow)** | Makro 2 · Prednáška 5 | Neoklasický **Solowov model** (stály stav $(d+n+g)\cdot k^* = s \cdot y^*$) vs. **Model endogénneho rastu** ($Y = a \cdot K$, bez stáleho stavu). |
 
 ---
 
