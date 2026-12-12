@@ -12,12 +12,14 @@ import {
   FileCheck2,
   ClipboardList,
   Calculator,
+  Shuffle,
 } from 'lucide-react'
 import { EXAM_QUESTIONS } from '../../data/examQuestions'
 import { Makro2MockExam } from './Makro2MockExam'
 import { Makro1ProverkaTest } from './Makro1ProverkaTest'
 import { CalculationDrill } from './CalculationDrill'
 import { VutExamVariants } from './VutExamVariants'
+import { RandomMixAndMistakes } from './RandomMixAndMistakes'
 import { VariantId } from '../../data/vutExamVariants'
 import { BaseSvgChart } from '../../components/charts/BaseSvgChart'
 import {
@@ -33,7 +35,7 @@ import { computeIsLm, ISLM_BOUNDS } from '../IsLmModule/IsLmModule'
 import { computeLaborMarket } from '../InflationLaborModule/InflationLaborModule'
 import { getCyclePoint } from '../BusinessCycleModule/BusinessCycleModule'
 
-type TrainerMode = 'vut-variants' | 'mock-exam' | 'proverka-m1' | 'calc-drill' | 'challenges' | 'quiz'
+type TrainerMode = 'vut-variants' | 'mix-mistakes' | 'mock-exam' | 'proverka-m1' | 'calc-drill' | 'challenges' | 'quiz'
 
 interface ChallengeDef {
   id: string
@@ -156,12 +158,16 @@ interface ExamTrainerModuleProps {
   bestMakro2Score: number
   solvedCalcCount: number
   vutVariantBestScores: Partial<Record<VariantId, number>>
+  missedQuestionIds: string[]
   onCompleteChallenge: (id: string) => void
   onSaveQuizScore: (score: number, total: number) => void
   onSaveMakro1Score: (score: number) => void
   onSaveMakro2Score: (score: number) => void
   onSolvedCalc: () => void
   onSaveVutVariantScore: (variantId: VariantId, score: number) => void
+  onRecordMistake: (uid: string) => void
+  onResolveMistake: (uid: string) => void
+  onClearAllMistakes: () => void
 }
 
 export const ExamTrainerModule: React.FC<ExamTrainerModuleProps> = ({
@@ -171,12 +177,16 @@ export const ExamTrainerModule: React.FC<ExamTrainerModuleProps> = ({
   bestMakro2Score,
   solvedCalcCount,
   vutVariantBestScores,
+  missedQuestionIds,
   onCompleteChallenge,
   onSaveQuizScore,
   onSaveMakro1Score,
   onSaveMakro2Score,
   onSolvedCalc,
   onSaveVutVariantScore,
+  onRecordMistake,
+  onResolveMistake,
+  onClearAllMistakes,
 }) => {
   const [mode, setMode] = useState<TrainerMode>('vut-variants')
   const [activeChallengeId, setActiveChallengeId] = useState<string>(CHALLENGES[0].id)
@@ -375,6 +385,7 @@ export const ExamTrainerModule: React.FC<ExamTrainerModuleProps> = ({
     const isRight = optIdx === currentQ.correctIndex
     const nextScore = isRight ? quizScore + 1 : quizScore
     if (isRight) setQuizScore(nextScore)
+    else onRecordMistake(`quiz:${currentQ.id}`)
     if (qIndex === filteredQuestions.length - 1 && topicFilter === 'Všetky') {
       onSaveQuizScore(nextScore, filteredQuestions.length)
     }
@@ -437,6 +448,18 @@ export const ExamTrainerModule: React.FC<ExamTrainerModuleProps> = ({
         >
           <Trophy className="w-4 h-4 text-amber-500" />
           Ostré varianty FP VUT (A, B, D, F, G)
+        </button>
+        <button
+          type="button"
+          onClick={() => setMode('mix-mistakes')}
+          className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold transition-all ${
+            mode === 'mix-mistakes'
+              ? 'bg-white text-indigo-700 shadow-xs'
+              : 'text-slate-600 hover:text-slate-900'
+          }`}
+        >
+          <Shuffle className="w-4 h-4 text-rose-500" />
+          Náhodný mix & Chyby{missedQuestionIds.length > 0 ? ` (${missedQuestionIds.length})` : ''}
         </button>
         <button
           type="button"
@@ -508,6 +531,15 @@ export const ExamTrainerModule: React.FC<ExamTrainerModuleProps> = ({
         />
       )}
 
+      {/* NEW: RANDOM MIX & MISTAKES DRILL */}
+      {mode === 'mix-mistakes' && (
+        <RandomMixAndMistakes
+          missedIds={missedQuestionIds}
+          onResolveMistake={onResolveMistake}
+          onClearAllMistakes={onClearAllMistakes}
+        />
+      )}
+
       {/* NEW: MAKRO 2 MOCK EXAM */}
       {mode === 'mock-exam' && (
         <Makro2MockExam bestScore={bestMakro2Score} onSaveScore={onSaveMakro2Score} />
@@ -515,7 +547,11 @@ export const ExamTrainerModule: React.FC<ExamTrainerModuleProps> = ({
 
       {/* NEW: MAKRO 1 PROVERKA */}
       {mode === 'proverka-m1' && (
-        <Makro1ProverkaTest bestScore={bestMakro1Score} onSaveScore={onSaveMakro1Score} />
+        <Makro1ProverkaTest
+          bestScore={bestMakro1Score}
+          onSaveScore={onSaveMakro1Score}
+          onRecordMistake={onRecordMistake}
+        />
       )}
 
       {/* NEW: INFINITE CALCULATION DRILLS */}

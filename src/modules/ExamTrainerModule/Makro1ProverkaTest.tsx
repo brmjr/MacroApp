@@ -5,11 +5,13 @@ import { MAKRO1_PROVERKA } from '../../data/makro1Proverka'
 interface Makro1ProverkaTestProps {
   bestScore: number
   onSaveScore: (score: number) => void
+  onRecordMistake: (uid: string) => void
 }
 
 export const Makro1ProverkaTest: React.FC<Makro1ProverkaTestProps> = ({
   bestScore,
   onSaveScore,
+  onRecordMistake,
 }) => {
   const [idx, setIdx] = useState(0)
   const [picked, setPicked] = useState<number | null>(null)
@@ -24,6 +26,7 @@ export const Makro1ProverkaTest: React.FC<Makro1ProverkaTestProps> = ({
     const isRight = optIdx === q.correctIndex
     const nextScore = isRight ? score + 1 : score
     if (isRight) setScore(nextScore)
+    else onRecordMistake(`m1:${q.id}`)
     if (idx === MAKRO1_PROVERKA.length - 1) {
       onSaveScore(nextScore)
     }

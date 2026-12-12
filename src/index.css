@@ -47,3 +47,145 @@ input[type="range"].macro-slider::-moz-range-thumb {
   cursor: pointer;
   transition: transform 0.12s ease, background-color 0.12s ease;
 }
+
+/* Global Dark Mode theme (toggled via html.dark) */
+html.dark {
+  color-scheme: dark;
+}
+
+html.dark body,
+html.dark .bg-slate-50 {
+  background-color: #0b1120 !important;
+  color: #e2e8f0 !important;
+}
+
+html.dark .bg-white,
+html.dark .bg-white\/90 {
+  background-color: #111827 !important;
+}
+
+html.dark .bg-slate-50\/70,
+html.dark .bg-slate-100,
+html.dark .bg-slate-200\/70 {
+  background-color: #1e293b !important;
+}
+
+html.dark .border-slate-100,
+html.dark .border-slate-200,
+html.dark .border-slate-200\/80,
+html.dark .border-slate-300 {
+  border-color: #334155 !important;
+}
+
+html.dark .text-slate-900,
+html.dark .text-slate-800 {
+  color: #f1f5f9 !important;
+}
+
+html.dark .text-slate-700,
+html.dark .text-slate-600 {
+  color: #cbd5e1 !important;
+}
+
+html.dark .text-slate-500,
+html.dark .text-slate-400 {
+  color: #94a3b8 !important;
+}
+
+html.dark .bg-indigo-50,
+html.dark .bg-indigo-50\/70,
+html.dark .bg-indigo-50\/60,
+html.dark .bg-indigo-50\/30 {
+  background-color: rgba(49, 46, 129, 0.35) !important;
+}
+
+html.dark .bg-emerald-50,
+html.dark .bg-emerald-50\/80,
+html.dark .bg-emerald-50\/70,
+html.dark .bg-emerald-50\/60,
+html.dark .bg-emerald-50\/30 {
+  background-color: rgba(6, 78, 59, 0.35) !important;
+}
+
+html.dark .bg-amber-50,
+html.dark .bg-amber-50\/80,
+html.dark .bg-amber-50\/70 {
+  background-color: rgba(120, 53, 15, 0.35) !important;
+}
+
+html.dark .bg-rose-50,
+html.dark .bg-rose-50\/70,
+html.dark .bg-rose-50\/60,
+html.dark .bg-rose-50\/50 {
+  background-color: rgba(136, 19, 55, 0.35) !important;
+}
+
+html.dark .bg-violet-50,
+html.dark .bg-violet-50\/70 {
+  background-color: rgba(76, 29, 149, 0.35) !important;
+}
+
+html.dark .text-indigo-950,
+html.dark .text-indigo-900,
+html.dark .text-indigo-800,
+html.dark .text-emerald-950,
+html.dark .text-emerald-900,
+html.dark .text-amber-950,
+html.dark .text-amber-900,
+html.dark .text-rose-950,
+html.dark .text-rose-900,
+html.dark .text-violet-950 {
+  color: #f8fafc !important;
+}
+
+html.dark input[type="text"],
+html.dark input[type="number"] {
+  background-color: #0f172a !important;
+  color: #f8fafc !important;
+  border-color: #475569 !important;
+}
+
+html.dark input[type="range"].macro-slider {
+  background: #334155;
+}
+
+html.dark svg rect[fill="#f8fafc"] {
+  fill: #0f172a;
+}
+
+html.dark svg line[stroke="#e2e8f0"] {
+  stroke: #1e293b;
+}
+
+html.dark svg line[stroke="#334155"] {
+  stroke: #94a3b8;
+}
+
+html.dark svg text.fill-slate-700,
+html.dark svg text.fill-slate-800,
+html.dark svg text.fill-indigo-900,
+html.dark svg text.fill-blue-900,
+html.dark svg text.fill-violet-900,
+html.dark svg text.fill-emerald-900 {
+  fill: #e2e8f0;
+}
+
+html.dark svg text.fill-slate-500,
+html.dark svg text.fill-slate-600 {
+  fill: #94a3b8;
+}
+
+/* Clean A4 printing for Cheat-Sheet */
+@media print {
+  header,
+  aside {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+  main {
+    padding: 0 !important;
+  }
+}

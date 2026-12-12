@@ -1,17 +1,23 @@
 import React from 'react'
-import { Menu, GraduationCap, Trophy, Sparkles } from 'lucide-react'
+import { Menu, GraduationCap, Trophy, Sparkles, Moon, Sun, RotateCcw } from 'lucide-react'
 import { TrainerProgress } from '../../types'
 
 interface NavbarProps {
   onOpenSidebar: () => void
   progress: TrainerProgress
   onJumpToTrainer: () => void
+  darkMode: boolean
+  onToggleDarkMode: () => void
+  onResetProgress: () => void
 }
 
 export const Navbar: React.FC<NavbarProps> = ({
   onOpenSidebar,
   progress,
   onJumpToTrainer,
+  darkMode,
+  onToggleDarkMode,
+  onResetProgress,
 }) => {
   const challengesDone = progress.completedChallenges.length
   const totalChallenges = 8
@@ -21,7 +27,7 @@ export const Navbar: React.FC<NavbarProps> = ({
       : 0
 
   return (
-    <header className="sticky top-0 z-30 h-16 bg-white/90 backdrop-blur border-b border-slate-200 px-4 lg:px-6 flex items-center justify-between gap-4">
+    <header className="sticky top-0 z-30 h-16 bg-white/90 backdrop-blur border-b border-slate-200 px-4 lg:px-6 flex items-center justify-between gap-3">
       <div className="flex items-center gap-3 min-w-0">
         <button
           type="button"
@@ -52,7 +58,7 @@ export const Navbar: React.FC<NavbarProps> = ({
         </div>
       </div>
 
-      <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+      <div className="flex items-center gap-2 shrink-0">
         <button
           type="button"
           onClick={onJumpToTrainer}
@@ -60,14 +66,34 @@ export const Navbar: React.FC<NavbarProps> = ({
           title="Otvoriť skúškový trenažér"
         >
           <Trophy className="w-4 h-4 text-amber-500" />
-          <span className="hidden sm:inline">Výzvy:</span>
+          <span className="hidden md:inline">Výzvy:</span>
           <span className="font-mono font-bold">
             {challengesDone}/{totalChallenges}
           </span>
           <span className="text-slate-300">|</span>
-          <Sparkles className="w-3.5 h-3.5 text-indigo-500 hidden sm:inline" />
-          <span className="hidden sm:inline">Kvíz:</span>
+          <Sparkles className="w-3.5 h-3.5 text-indigo-500 hidden md:inline" />
+          <span className="hidden md:inline">Kvíz:</span>
           <span className="font-mono font-bold">{quizPct}%</span>
+        </button>
+
+        <button
+          type="button"
+          onClick={onToggleDarkMode}
+          className="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200/80 transition-colors"
+          title={darkMode ? 'Prepnúť na svetlý režim' : 'Prepnúť na tmavý režim'}
+          aria-label="Prepnúť tmavý režim"
+        >
+          {darkMode ? <Sun className="w-4 h-4 text-amber-400" /> : <Moon className="w-4 h-4 text-slate-600" />}
+        </button>
+
+        <button
+          type="button"
+          onClick={onResetProgress}
+          className="p-2 rounded-xl bg-slate-100 hover:bg-rose-50 hover:text-rose-700 text-slate-600 border border-slate-200/80 transition-colors"
+          title="Vymazať uložený progres"
+          aria-label="Resetovať progres"
+        >
+          <RotateCcw className="w-4 h-4" />
         </button>
       </div>
     </header>

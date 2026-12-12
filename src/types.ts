@@ -9,7 +9,10 @@ export type ModuleId =
   | 'balance-of-payments'
   | 'money-transmission'
   | 'keynesian-cross'
+  | 'four-graph-cascade'
+  | 'ad-as-derivation'
   | 'growth-models'
+  | 'cheat-sheet'
   | 'exam-trainer'
 
 export interface TrainerProgress {
@@ -23,6 +26,7 @@ export interface TrainerProgress {
   bestMakro2ExamScore?: number
   solvedCalcCount?: number
   vutVariantBestScores?: Partial<Record<'A' | 'B' | 'D' | 'F' | 'G', number>>
+  missedQuestionIds?: string[]
 }
 
 export const DEFAULT_PROGRESS: TrainerProgress = {
@@ -31,9 +35,10 @@ export const DEFAULT_PROGRESS: TrainerProgress = {
   bestQuizTotal: 40,
   gdpGameBestScore: 0,
   gdpGameTotal: 10,
-  visitedModules: ['as-ad'],
+  visitedModules: ['exam-trainer'],
   bestMakro1TestScore: 0,
   bestMakro2ExamScore: 0,
   solvedCalcCount: 0,
   vutVariantBestScores: {},
+  missedQuestionIds: [],
 }

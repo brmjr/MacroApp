@@ -15,6 +15,9 @@ import {
   Coins,
   LineChart,
   Crosshair,
+  LayoutGrid,
+  GitBranch,
+  FileText,
 } from 'lucide-react'
 import { ModuleId, TrainerProgress } from '../../types'
 
@@ -116,6 +119,24 @@ export const NAV_ITEMS: NavItem[] = [
     badge: 'M2',
   },
   {
+    id: 'four-graph-cascade',
+    label: 'Kaskáda 4 grafov',
+    subtitle: 'Úloha 7: Kříž + Peniaze + IS–LM + ZF/AD',
+    examTopics: 'FP VUT · Úloha 7 (12 b.)',
+    section: 'makro2',
+    icon: <LayoutGrid className="w-4 h-4" />,
+    badge: '12b',
+  },
+  {
+    id: 'ad-as-derivation',
+    label: 'Odvodenie AD & SRAS',
+    subtitle: '3-grafové odvodenia (Cv. 5.9 & 5.10)',
+    examTopics: 'Makro 2 · Cvičenie 5',
+    section: 'makro2',
+    icon: <GitBranch className="w-4 h-4" />,
+    badge: 'M2',
+  },
+  {
     id: 'growth-models',
     label: 'Modely rastu (Solow)',
     subtitle: 'Stály stav vs. Endogénny rast (AK)',
@@ -124,15 +145,24 @@ export const NAV_ITEMS: NavItem[] = [
     icon: <LineChart className="w-4 h-4" />,
     badge: 'M2',
   },
-  // Interactive Exams & Drills
+  // Interactive Exams & Cheat-Sheet
   {
     id: 'exam-trainer',
     label: 'Testy & Skúškový trenažér',
-    subtitle: 'Skúška M2, Prověrka M1, Výpočty, Výzvy',
+    subtitle: 'Varianty A–G, Mix, Chyby, Výpočty',
     examTopics: 'Interaktívne testy',
     section: 'tests',
     icon: <Award className="w-4 h-4" />,
     badge: 'TESTY',
+  },
+  {
+    id: 'cheat-sheet',
+    label: 'Rýchly ťahák (PDF)',
+    subtitle: 'Vzorce, M–F & Solow matice, chytáky',
+    examTopics: 'Tlač na A4',
+    section: 'tests',
+    icon: <FileText className="w-4 h-4" />,
+    badge: 'PDF',
   },
 ]
 
